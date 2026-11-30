@@ -182,7 +182,6 @@ export const translations = {
         'Use your organization’s sign-in (SSO / OIDC)',
         'Activity records (audit log)',
         'Team knowledge base — coming soon',
-        'API access — coming soon',
       ],
       enterprise: [
         'Everything in Pro',
@@ -191,6 +190,7 @@ export const translations = {
         'Local accounts (no SSO required)',
         'Team connection service hosted on your own systems',
         'Compliance export & deletion certificates',
+        'Secure chat and workflow API for your organization’s apps — coming soon',
         'Custom fine-tuning — coming soon',
         'White-label options — coming soon',
       ],
@@ -604,7 +604,6 @@ export const translations = {
         'Använd organisationens inloggning (SSO / OIDC)',
         'Aktivitetshistorik (granskningslogg)',
         'Teamkunskapsbas — kommer snart',
-        'API-åtkomst — kommer snart',
       ],
       enterprise: [
         'Allt i Pro',
@@ -613,6 +612,7 @@ export const translations = {
         'Lokala konton (inget SSO krävs)',
         'Anslutningstjänst för team på era egna system',
         'Compliance-export & raderingsintyg',
+        'Säkert chatt- och arbetsflödes-API för organisationens appar — kommer snart',
         'Anpassad fine-tuning — kommer snart',
         'White-label-alternativ — kommer snart',
       ],
