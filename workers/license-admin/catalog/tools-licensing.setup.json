@@ -1,0 +1,18 @@
+{
+  "$comment": "Inputs for scripts/setup-tools-licensing.mjs. Replace every REPLACE_ME. Prices and features live in tools-product-master.json. Secrets never go in this file: pass them as environment variables (see TOOLS_LICENSING_SETUP.md).",
+  "email_from": "REPLACE_ME e.g. Datomer Licenses <licenses@datomer.eu>",
+  "cloudflare_account_id": "REPLACE_ME",
+  "payment_link_redirect_url": null,
+  "environments": {
+    "preview": {
+      "worker_host": "admin-preview.products.datomer.eu",
+      "stripe_mode": "test",
+      "d1_database": "datomer-license-registry-preview"
+    },
+    "production": {
+      "worker_host": "admin.products.datomer.eu",
+      "stripe_mode": "live",
+      "d1_database": "datomer-license-registry-production"
+    }
+  }
+}

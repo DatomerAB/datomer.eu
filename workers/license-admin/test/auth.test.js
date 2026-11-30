@@ -108,6 +108,10 @@ test('returns only normalized identity and assigned roles', async () => {
     signing_configuration: {
       private_key_present: false,
       key_id_present: false,
+      key_sets: {
+        default: { private_key_present: false, key_id_present: false },
+        tools: { private_key_present: false, key_id_present: false },
+      },
     },
   })
 })
@@ -134,6 +138,10 @@ test('loads identity from a valid Cloudflare Access JWT when ctx.access is unava
     signing_configuration: {
       private_key_present: true,
       key_id_present: true,
+      key_sets: {
+        default: { private_key_present: true, key_id_present: true },
+        tools: { private_key_present: false, key_id_present: false },
+      },
     },
   })
 })

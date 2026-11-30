@@ -97,6 +97,13 @@ export async function onRequestPost(context) {
   }
 
   const session = event.data?.object
+  // Tools purchases are licensed by the license-admin Worker; never issue a Pär key for them.
+  if (session?.metadata?.datomer_product_line === 'tools') {
+    return new Response(JSON.stringify({ received: true, ignored: 'tools' }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  }
   const email = session?.customer_details?.email || session?.customer_email || ''
   const plan = session?.metadata?.plan || 'plus'
   const stripeSessionId = session?.id || ''

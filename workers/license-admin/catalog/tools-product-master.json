@@ -1,0 +1,159 @@
+{
+  "$comment": "Product master for the first tools release. Replace every REPLACE_ME before seeding. Offers are seeded per environment only once their Stripe price ID for that environment is filled in (preview = Stripe test mode, production = Stripe live mode). IDs are fixed so re-running the seed skips what already exists. After seeding, change tiers and offers through the admin portal; tier revisions are immutable. Feature IDs must match what each app checks: datomer-co-pilot-kit enforces advanced-agents, scoped-instructions, discovery-skill (src/entitlements.mjs); marketing-planner enforces generate and article-studio enforces generate, polish and serve (marketing_planner/licensing.py in the tools repo). Entries with \"release\": false are kept for planning but skipped by the seed and setup scripts (no D1 rows, Stripe prices, or Payment Links).",
+  "products": [
+    {
+      "release": true,
+      "product": {
+        "product_id": "marketing-planner",
+        "display_name": "Marketing Planner",
+        "software_type": "cli",
+        "access_mode": "offline",
+        "signing_key_set": "tools"
+      },
+      "tiers": [
+        {
+          "tier_revision_id": "f10f0a03-e0b8-4b0e-9832-2649ecb040d7",
+          "tier_id": "pro",
+          "display_name": "Pro",
+          "order": 1,
+          "entitlements": {
+            "features": [
+              "generate"
+            ],
+            "limits": {}
+          }
+        }
+      ],
+      "offers": [
+        {
+          "offer_id": "76d0009e-1faf-4538-b1bf-005f49b3e9eb",
+          "tier_revision_id": "f10f0a03-e0b8-4b0e-9832-2649ecb040d7",
+          "purchase_type": "recurring",
+          "interval": "monthly",
+          "amount_minor": "REPLACE_ME",
+          "currency": "EUR",
+          "stripe_price_id": {
+            "preview": "REPLACE_ME",
+            "production": "REPLACE_ME"
+          }
+        },
+        {
+          "offer_id": "b648fc5e-3230-4b23-a4c7-05afe50a4bf6",
+          "tier_revision_id": "f10f0a03-e0b8-4b0e-9832-2649ecb040d7",
+          "purchase_type": "recurring",
+          "interval": "yearly",
+          "amount_minor": "REPLACE_ME",
+          "currency": "EUR",
+          "stripe_price_id": {
+            "preview": "REPLACE_ME",
+            "production": "REPLACE_ME"
+          }
+        }
+      ]
+    },
+    {
+      "release": true,
+      "product": {
+        "product_id": "article-studio",
+        "display_name": "Article Studio",
+        "software_type": "cli",
+        "access_mode": "offline",
+        "signing_key_set": "tools"
+      },
+      "tiers": [
+        {
+          "tier_revision_id": "54adba5d-fdda-476d-9dd7-670944d5d7b6",
+          "tier_id": "pro",
+          "display_name": "Pro",
+          "order": 1,
+          "entitlements": {
+            "features": [
+              "generate",
+              "polish",
+              "serve"
+            ],
+            "limits": {}
+          }
+        }
+      ],
+      "offers": [
+        {
+          "offer_id": "0367089f-7e9e-4113-9afa-7b6738c74ad4",
+          "tier_revision_id": "54adba5d-fdda-476d-9dd7-670944d5d7b6",
+          "purchase_type": "recurring",
+          "interval": "monthly",
+          "amount_minor": "REPLACE_ME",
+          "currency": "EUR",
+          "stripe_price_id": {
+            "preview": "REPLACE_ME",
+            "production": "REPLACE_ME"
+          }
+        },
+        {
+          "offer_id": "ff47bf32-d19a-4075-b1f8-12e5f0e02bf4",
+          "tier_revision_id": "54adba5d-fdda-476d-9dd7-670944d5d7b6",
+          "purchase_type": "recurring",
+          "interval": "yearly",
+          "amount_minor": "REPLACE_ME",
+          "currency": "EUR",
+          "stripe_price_id": {
+            "preview": "REPLACE_ME",
+            "production": "REPLACE_ME"
+          }
+        }
+      ]
+    },
+    {
+      "release": true,
+      "product": {
+        "product_id": "datomer-co-pilot-kit",
+        "display_name": "Datomer Co-pilot Kit",
+        "software_type": "web",
+        "access_mode": "offline",
+        "signing_key_set": "tools"
+      },
+      "tiers": [
+        {
+          "tier_revision_id": "7841f9f8-4761-4b8c-911a-0351d999466c",
+          "tier_id": "pro",
+          "display_name": "Pro",
+          "order": 1,
+          "entitlements": {
+            "features": [
+              "advanced-agents",
+              "scoped-instructions",
+              "discovery-skill"
+            ],
+            "limits": {}
+          }
+        }
+      ],
+      "offers": [
+        {
+          "offer_id": "0e63c859-a1e3-4181-a343-03ad9e8a6463",
+          "tier_revision_id": "7841f9f8-4761-4b8c-911a-0351d999466c",
+          "purchase_type": "recurring",
+          "interval": "monthly",
+          "amount_minor": "REPLACE_ME",
+          "currency": "EUR",
+          "stripe_price_id": {
+            "preview": "REPLACE_ME",
+            "production": "REPLACE_ME"
+          }
+        },
+        {
+          "offer_id": "0acd2ba1-fc7c-4616-8ac2-507ad2e9deab",
+          "tier_revision_id": "7841f9f8-4761-4b8c-911a-0351d999466c",
+          "purchase_type": "recurring",
+          "interval": "yearly",
+          "amount_minor": "REPLACE_ME",
+          "currency": "EUR",
+          "stripe_price_id": {
+            "preview": "REPLACE_ME",
+            "production": "REPLACE_ME"
+          }
+        }
+      ]
+    }
+  ]
+}

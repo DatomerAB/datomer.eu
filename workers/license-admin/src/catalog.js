@@ -1,3 +1,5 @@
+import { SIGNING_KEY_SETS } from './signers.js'
+
 export class CatalogApiError extends Error {
   constructor(status, message) {
     super(message)
@@ -45,6 +47,7 @@ function productModel(row) {
     free_access: parseJson(row.free_access_json, 'free access policy'),
     max_activations: row.max_activations,
     offline_validity_cap_days: row.offline_validity_cap_days,
+    signing_key_set: row.signing_key_set ?? 'default',
     status: row.status,
   }
 }
@@ -124,6 +127,10 @@ export async function createProduct(db, input, actor) {
   if (maxActivations !== null && !(Number.isInteger(maxActivations) && maxActivations > 0)) {
     throw new CatalogApiError(400, 'max_activations must be a positive integer or null')
   }
+  const signingKeySet = body.signing_key_set ?? 'default'
+  if (!SIGNING_KEY_SETS.has(signingKeySet)) {
+    throw new CatalogApiError(400, 'Invalid signing_key_set')
+  }
 
   const now = new Date().toISOString()
   try {
@@ -131,11 +138,12 @@ export async function createProduct(db, input, actor) {
       db.prepare(`
         INSERT INTO license_products (
           product_id, display_name, product_type, access_mode, expired_access_policy,
-          free_access_json, max_activations, offline_validity_cap_days, status, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?)
+          free_access_json, max_activations, offline_validity_cap_days, signing_key_set,
+          status, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?)
       `).bind(
         productId, displayName, body.software_type, body.access_mode, expiredPolicy,
-        JSON.stringify(freeAccess), maxActivations, offlineCap, now, now
+        JSON.stringify(freeAccess), maxActivations, offlineCap, signingKeySet, now, now
       ),
       audit(db, actor, 'create', 'product', productId, now),
     ])
@@ -155,6 +163,7 @@ export async function createProduct(db, input, actor) {
     free_access: freeAccess,
     max_activations: maxActivations,
     offline_validity_cap_days: offlineCap,
+    signing_key_set: signingKeySet,
     status: 'active',
   }
 }

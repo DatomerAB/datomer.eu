@@ -52,5 +52,16 @@ Local Worker: `http://127.0.0.1:8787`. The local Access identity is simulated by
 - `GET /api/licenses`, `POST /api/licenses`: license list/issue.
 - `POST /api/licenses/{id}/reissue` and `/revoke`: license lifecycle.
 - `GET` and `POST /api/admin/roles`: security-admin role management.
+- `POST /webhook/stripe`: Stripe webhook for the tools products (outside Access; authenticated only by the Stripe signature). See [TOOLS_LICENSING_SETUP.md](TOOLS_LICENSING_SETUP.md).
+
+### Tools licensing
+
+Products carry a `signing_key_set`: `default` (existing `LICENSE_V2_*` secrets, unchanged) or `tools` (separate `TOOLS_LICENSE_*` secrets). Tools licenses are never signed with the default key, and the default key set is never used by the webhook.
+
+- Checkout (`checkout.session.completed`, `checkout.session.async_payment_succeeded`): maps the single line-item price to an active `tools` offer and issues at most one license per Checkout Session. Other prices, including Pär, are ignored.
+- Renewal (`invoice.paid`): extends the subscription's license to the paid period end plus 3 days and emails an updated key. Cancelled or unpaid subscriptions simply expire.
+- Delivery: an email outbox (`license_deliveries`) sends through Resend, retried every 5 minutes by the cron trigger. Tokens are signed at send time and never stored; the recipient address is cleared once sent.
+- Catalog: `catalog/tools-product-master.json` seeded by `scripts/seed-tools-catalog.mjs`. Signing key: `scripts/provision-tools-signing-key.mjs`.
+- Setup: `scripts/setup-tools-licensing.mjs --env preview` does Stripe products, prices, webhook, and Payment Links, the Worker secrets, the Resend sender, the Cloudflare Access bypass, the signing key, and the seed in one idempotent run (dry run unless `--apply`). Inputs: `catalog/tools-licensing.setup.json` plus four environment variables.
 
 The D1 schema includes campaigns, but campaign API/UI operations are not implemented yet. Signed license tokens are returned to the caller but are not stored in D1. The Worker fails closed when Access identity or the `LICENSE_DB` binding is unavailable.

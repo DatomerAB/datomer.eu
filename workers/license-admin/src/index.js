@@ -16,6 +16,9 @@ import {
   revokeLicense,
 } from './licenses.js'
 import { changeAdminRole, listAdminRoles, RoleApiError } from './roles.js'
+import { handleStripeWebhook } from './stripeWebhook.js'
+import { processPendingDeliveries } from './delivery.js'
+import { signingConfiguration } from './signers.js'
 
 const LICENSE_READ_ROLES = ['license-reader', 'license-operator']
 const LICENSE_WRITE_ROLES = ['license-operator']
@@ -44,6 +47,12 @@ function errorResponse(error) {
 export default {
   async fetch(request, env, context) {
     const url = new URL(request.url)
+    // Stripe calls this route without Access; its signature is the authentication.
+    if (request.method === 'POST' && url.pathname === '/webhook/stripe') {
+      return handleStripeWebhook(request, env, {
+        waitUntil: context?.waitUntil ? (promise) => context.waitUntil(promise) : undefined,
+      })
+    }
     const loaded = await loadAdminPrincipal(request, context, env)
     if (loaded.response) return loaded.response
 
@@ -55,6 +64,7 @@ export default {
             && env.LICENSE_V2_SIGNING_KEY_PEM.length > 0,
           key_id_present: typeof env.LICENSE_V2_KEY_ID === 'string'
             && env.LICENSE_V2_KEY_ID.length > 0,
+          key_sets: signingConfiguration(env),
         },
       })
     }
@@ -255,5 +265,10 @@ export default {
     }
 
     return jsonResponse({ error: 'Not found' }, 404)
+  },
+
+  async scheduled(controller, env, context) {
+    if (!env?.LICENSE_DB) return
+    context.waitUntil(processPendingDeliveries(env.LICENSE_DB, env))
   },
 }

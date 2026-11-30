@@ -33,6 +33,12 @@ preview_urls = false
 [env.preview.vars]
 ACCESS_TEAM_DOMAIN = "https://datomer-eu-pages.cloudflareaccess.com"
 ACCESS_POLICY_AUD = "ebfa2ab32df5ad5a65455ca536fb74fb8b640c671ce4d735f4ac04ecfcd7f0db"
+# Verified Resend sender, e.g. "Datomer Licenses <licenses@datomer.eu>". Empty keeps deliveries queued.
+LICENSE_EMAIL_FROM = ""
+
+[env.preview.triggers]
+# Retries queued license emails.
+crons = ["*/5 * * * *"]
 
 [[env.preview.routes]]
 pattern = "admin-preview.products.datomer.eu"
@@ -52,6 +58,12 @@ preview_urls = false
 [env.production.vars]
 ACCESS_TEAM_DOMAIN = "https://datomer-eu-pages.cloudflareaccess.com"
 ACCESS_POLICY_AUD = "703d9c61667301c152a3b12db4d27fc262cbc994e41ab3ace1fc66d7d6716d1e"
+# Verified Resend sender, e.g. "Datomer Licenses <licenses@datomer.eu>". Empty keeps deliveries queued.
+LICENSE_EMAIL_FROM = ""
+
+[env.production.triggers]
+# Retries queued license emails.
+crons = ["*/5 * * * *"]
 
 [[env.production.routes]]
 pattern = "admin.products.datomer.eu"

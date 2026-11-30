@@ -1,4 +1,5 @@
 import { signLicense } from './signing.js'
+import { resolveSigner, signingKeySetLabel } from './signers.js'
 
 export class LicenseApiError extends Error {
   constructor(status, message) {
@@ -69,10 +70,12 @@ function auditStatement(db, { licenseId, actor, role, action, entityType, entity
   `).bind(licenseId, actor, role, action, entityType, entityId, reason, createdAt)
 }
 
-function requireSigner(env) {
-  if (!env?.LICENSE_V2_SIGNING_KEY_PEM || !env?.LICENSE_V2_KEY_ID) {
-    throw new LicenseApiError(503, 'V2 license signing is not configured')
+function requireSigner(env, keySet = 'default') {
+  const signer = resolveSigner(env, keySet)
+  if (!signer) {
+    throw new LicenseApiError(503, `${signingKeySetLabel(keySet)} is not configured`)
   }
+  return signer
 }
 
 export async function listLicenses(db, { productId, status } = {}) {
@@ -95,7 +98,6 @@ export async function listLicenses(db, { productId, status } = {}) {
 }
 
 export async function issueLicense(db, env, command, actor) {
-  requireSigner(env)
   if (!command || typeof command !== 'object' || Array.isArray(command)) {
     throw new LicenseApiError(400, 'A JSON license request is required')
   }
@@ -118,7 +120,8 @@ export async function issueLicense(db, env, command, actor) {
 
   const tier = await db.prepare(`
     SELECT t.tier_revision_id, t.product_id, t.tier_id, t.revision,
-           t.available, t.entitlements_json, p.status AS product_status
+           t.available, t.entitlements_json, p.status AS product_status,
+           p.signing_key_set
     FROM license_tier_revisions AS t
     JOIN license_products AS p ON p.product_id = t.product_id
     WHERE t.tier_revision_id = ? AND t.product_id = ?
@@ -129,6 +132,7 @@ export async function issueLicense(db, env, command, actor) {
   if (tier.available !== 1) {
     throw new LicenseApiError(409, 'Tier revision is unavailable for new licenses')
   }
+  const signer = requireSigner(env, tier.signing_key_set ?? 'default')
 
   const entitlements = parseEntitlements(tier.entitlements_json)
   const licenseId = crypto.randomUUID()
@@ -159,10 +163,7 @@ export async function issueLicense(db, env, command, actor) {
     entitlements,
     validFrom,
     validUntil,
-  }, {
-    privateKeyPem: env.LICENSE_V2_SIGNING_KEY_PEM,
-    keyId: env.LICENSE_V2_KEY_ID,
-  })
+  }, signer)
 
   await db.batch([
     db.prepare(`
@@ -199,13 +200,16 @@ export async function issueLicense(db, env, command, actor) {
 }
 
 export async function reissueLicense(db, env, licenseId, actor) {
-  requireSigner(env)
   if (!UUID_PATTERN.test(licenseId)) throw new LicenseApiError(400, 'Invalid license ID')
   const row = await db.prepare(
     'SELECT * FROM license_records WHERE license_id = ?'
   ).bind(licenseId).first()
   if (!row) throw new LicenseApiError(404, 'License not found')
   if (row.status !== 'active') throw new LicenseApiError(409, 'Revoked license cannot be reissued')
+  const product = await db.prepare(
+    'SELECT signing_key_set FROM license_products WHERE product_id = ?'
+  ).bind(row.product_id).first()
+  const signer = requireSigner(env, product?.signing_key_set ?? 'default')
 
   const record = asLicense(row)
   const token = await signLicense({
@@ -217,10 +221,7 @@ export async function reissueLicense(db, env, licenseId, actor) {
     entitlements: record.entitlements,
     validFrom: record.valid_from,
     validUntil: record.valid_until,
-  }, {
-    privateKeyPem: env.LICENSE_V2_SIGNING_KEY_PEM,
-    keyId: env.LICENSE_V2_KEY_ID,
-  })
+  }, signer)
 
   const auditResult = await db.prepare(`
     INSERT INTO license_admin_audit (

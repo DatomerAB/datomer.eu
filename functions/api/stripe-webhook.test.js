@@ -112,6 +112,34 @@ describe('stripe-webhook handler', () => {
     expect(sendSupportEmail).not.toHaveBeenCalled()
   })
 
+  it('ignores tools purchases so no Pär key is issued or emailed', async () => {
+    const rawSecret = 'test_secret'
+    const secret = `whsec_${Buffer.from(rawSecret).toString('base64')}`
+    const payload = JSON.stringify({
+      type: 'checkout.session.completed',
+      data: {
+        object: {
+          id: 'cs_test_tools',
+          customer_details: { email: 'buyer@example.com' },
+          metadata: { datomer_product_line: 'tools' },
+        },
+      },
+    })
+    const signature = await makeSignature(secret, payload)
+    const env = {
+      STRIPE_SECRET_KEY: 'sk_test_123',
+      STRIPE_WEBHOOK_SECRET: secret,
+      RESEND_API_KEY: 're_123',
+    }
+
+    const response = await onRequestPost({ request: makeRequest(payload, signature), env })
+    const data = await response.json()
+
+    expect(response.status).toBe(200)
+    expect(data).toEqual({ received: true, ignored: 'tools' })
+    expect(sendSupportEmail).not.toHaveBeenCalled()
+  })
+
   it('returns 200 without sending emails for non-completed events', async () => {
     const rawSecret = 'test_secret'
     const secret = `whsec_${Buffer.from(rawSecret).toString('base64')}`

@@ -46,6 +46,9 @@ class FakeD1 {
         product_status: 'active',
       }
     }
+    if (sql.includes('SELECT signing_key_set FROM license_products')) {
+      return values[0] === 'par' ? { signing_key_set: 'default' } : null
+    }
     if (sql.includes('FROM license_records WHERE license_id = ?')) {
       return this.records.get(values[0]) || null
     }
