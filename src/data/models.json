@@ -93,21 +93,12 @@
       "use_case": "General instruction-following and chat"
     },
     {
-      "short_name": "NeoHorse 1 9B.Q4 K M",
+      "short_name": "APUS OpenJev v1 9B.Q4 K M",
       "authors": "prithivMLmods",
       "license": "apache-2.0",
-      "license_url": "https://huggingface.co/prithivMLmods/NeoHorse-1-9B-GGUF/blob/main/LICENSE",
-      "source_url": "https://huggingface.co/prithivMLmods/NeoHorse-1-9B-GGUF",
-      "filename": "NeoHorse-1-9B.Q4_K_M.gguf",
-      "use_case": "General instruction-following and chat"
-    },
-    {
-      "short_name": "qwen2.5 coder 14b instruct q8 0",
-      "authors": "ggml-org",
-      "license": "apache-2.0",
-      "license_url": "https://huggingface.co/ggml-org/Qwen2.5-Coder-14B-Instruct-Q8_0-GGUF/blob/main/LICENSE",
-      "source_url": "https://huggingface.co/ggml-org/Qwen2.5-Coder-14B-Instruct-Q8_0-GGUF",
-      "filename": "qwen2.5-coder-14b-instruct-q8_0.gguf",
+      "license_url": "https://huggingface.co/prithivMLmods/APUS-OpenJev-v1-9B-GGUF/blob/main/LICENSE",
+      "source_url": "https://huggingface.co/prithivMLmods/APUS-OpenJev-v1-9B-GGUF",
+      "filename": "APUS-OpenJev-v1-9B.Q4_K_M.gguf",
       "use_case": "General instruction-following and chat"
     },
     {
@@ -135,6 +126,24 @@
       "license_url": "https://huggingface.co/TheRains/Qwen2.5-32B-Instruct-Q4_K_M-GGUF/blob/main/LICENSE",
       "source_url": "https://huggingface.co/TheRains/Qwen2.5-32B-Instruct-Q4_K_M-GGUF",
       "filename": "qwen2.5-32b-instruct-q4_k_m.gguf",
+      "use_case": "General instruction-following and chat"
+    },
+    {
+      "short_name": "NeoHorse 1 9B.Q4 K M",
+      "authors": "prithivMLmods",
+      "license": "apache-2.0",
+      "license_url": "https://huggingface.co/prithivMLmods/NeoHorse-1-9B-GGUF/blob/main/LICENSE",
+      "source_url": "https://huggingface.co/prithivMLmods/NeoHorse-1-9B-GGUF",
+      "filename": "NeoHorse-1-9B.Q4_K_M.gguf",
+      "use_case": "General instruction-following and chat"
+    },
+    {
+      "short_name": "qwen2.5 coder 14b instruct q8 0",
+      "authors": "ggml-org",
+      "license": "apache-2.0",
+      "license_url": "https://huggingface.co/ggml-org/Qwen2.5-Coder-14B-Instruct-Q8_0-GGUF/blob/main/LICENSE",
+      "source_url": "https://huggingface.co/ggml-org/Qwen2.5-Coder-14B-Instruct-Q8_0-GGUF",
+      "filename": "qwen2.5-coder-14b-instruct-q8_0.gguf",
       "use_case": "General instruction-following and chat"
     },
     {
