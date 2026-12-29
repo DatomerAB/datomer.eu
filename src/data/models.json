@@ -248,12 +248,12 @@
   ],
   "embedding": [
     {
-      "short_name": "Nomic Embed v1.5",
+      "short_name": "Nomic Embed v2 MoE",
       "authors": "Nomic, Inc.",
       "license": "apache-2.0",
-      "license_url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5/blob/main/LICENSE",
-      "source_url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF",
-      "filename": "nomic-embed-text-v1.5.Q8_0.gguf"
+      "license_url": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe",
+      "source_url": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe-GGUF",
+      "filename": "nomic-embed-text-v2-moe.Q4_K_M.gguf"
     }
   ],
   "optional": [
