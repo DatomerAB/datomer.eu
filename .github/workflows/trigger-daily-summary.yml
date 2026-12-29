@@ -2,16 +2,6 @@ name: Trigger production daily summary
 
 on:
   workflow_dispatch:
-    inputs:
-      runner_preference:
-        description: "Runner preference"
-        type: choice
-        default: self-hosted-preferred
-        options: [self-hosted-preferred, github-hosted]
-      wait_minutes:
-        description: "Maximum availability wait (0-30 minutes)"
-        type: number
-        default: 30
 
 permissions:
   contents: read
@@ -22,23 +12,10 @@ concurrency:
   queue: max
 
 jobs:
-  runner-selection:
-    if: github.ref == 'refs/heads/main'
-    uses: DatomerAB/par-releases/.github/workflows/select-runner.yml@d2839636e84e6a6816f2c7b6d8df885dbbaefbf2
-    with:
-      runner_preference: ${{ inputs.runner_preference }}
-      self_hosted_labels: '["self-hosted"]'
-      controller_labels: '["self-hosted"]'
-      github_hosted_label: ubuntu-latest
-      wait_minutes: ${{ fromJSON(github.event.inputs.wait_minutes || '30') }}
-    secrets:
-      runner_check_token: ${{ secrets.SELF_HOSTED_RUNNER_CHECK_TOKEN }}
-    permissions:
-      actions: read
-
   trigger:
-    needs: runner-selection
-    runs-on: ${{ fromJSON(needs.runner-selection.outputs.runs_on) }}
+    if: >-
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Setup Node.js

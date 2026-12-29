@@ -4,14 +4,6 @@ on:
   repository_dispatch:
     types: [release-published]
   workflow_dispatch:
-    inputs:
-      runner_preference:
-        type: choice
-        default: self-hosted-preferred
-        options: [self-hosted-preferred, github-hosted]
-      wait_minutes:
-        type: number
-        default: 30
 
 permissions:
   contents: write
@@ -22,22 +14,10 @@ concurrency:
   queue: max
 
 jobs:
-  runner-selection:
-    if: github.event_name == 'workflow_dispatch' || github.event.client_payload.download_catalog_url == 'https://raw.githubusercontent.com/DatomerAB/par-releases/main/downloads.json'
-    uses: DatomerAB/par-releases/.github/workflows/select-runner.yml@d2839636e84e6a6816f2c7b6d8df885dbbaefbf2
-    with:
-      runner_preference: ${{ inputs.runner_preference || vars.RUNNER_PREFERENCE || 'self-hosted-preferred' }}
-      self_hosted_labels: ${{ vars.RELEASE_CONTROLLER_LABELS || '["self-hosted","macOS","ARM64","par"]' }}
-      controller_labels: ${{ vars.RELEASE_CONTROLLER_LABELS || '["self-hosted","macOS","ARM64","par"]' }}
-      github_hosted_label: ubuntu-latest
-      wait_minutes: ${{ fromJSON(github.event.inputs.wait_minutes || vars.RUNNER_WAIT_MINUTES || '30') }}
-    secrets:
-      runner_check_token: ${{ secrets.SELF_HOSTED_RUNNER_CHECK_TOKEN }}
-    permissions:
-      actions: read
   update:
-    needs: runner-selection
-    runs-on: ${{ fromJSON(needs.runner-selection.outputs.runs_on) }}
+    if: >-
+      github.event_name == 'workflow_dispatch' || github.event.client_payload.download_catalog_url == 'https://raw.githubusercontent.com/DatomerAB/par-releases/main/downloads.json'
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     defaults:
       run:
