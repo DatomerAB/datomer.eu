@@ -14,27 +14,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  runner-selection:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.check_run.name == 'Cloudflare Pages' &&
-       github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
-       github.event.check_run.conclusion == 'success')
-    uses: DatomerAB/par-releases/.github/workflows/select-runner.yml@d2839636e84e6a6816f2c7b6d8df885dbbaefbf2
-    with:
-      runner_preference: ${{ vars.RUNNER_PREFERENCE || 'self-hosted-preferred' }}
-      self_hosted_labels: '["self-hosted"]'
-      controller_labels: '["self-hosted"]'
-      github_hosted_label: ubuntu-latest
-      wait_minutes: ${{ fromJSON(vars.RUNNER_WAIT_MINUTES || '30') }}
-    secrets:
-      runner_check_token: ${{ secrets.SELF_HOSTED_RUNNER_CHECK_TOKEN }}
-    permissions:
-      actions: read
-
   notify:
-    needs: runner-selection
-    runs-on: ${{ fromJSON(needs.runner-selection.outputs.runs_on) }}
+    if: >-
+      github.event_name == 'workflow_dispatch' || (github.event.check_run.name == 'Cloudflare Pages' && github.event.check_run.app.slug == 'cloudflare-workers-and-pages' && github.event.check_run.conclusion == 'success')
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout trusted production branch

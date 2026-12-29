@@ -407,7 +407,7 @@ entry. No publishing dates or availability are inferred automatically.
 The `Notify IndexNow after production deployment` workflow listens for the
 external **Cloudflare Pages** check completing successfully. It does not publish
 the website or run on a plain push before deployment has finished. The workflow
-uses the existing runner-selection setup, checks out trusted `main`, and requires
+runs on a GitHub-hosted runner, checks out trusted `main`, and requires
 read-only GitHub access to branch/check information. No new account secret,
 Cloudflare token, or IndexNow API credential is required.
 

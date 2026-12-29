@@ -7,16 +7,6 @@ on:
   pull_request:
     types: [opened, reopened, ready_for_review]
   workflow_dispatch:
-    inputs:
-      runner_preference:
-        description: "Runner preference"
-        type: choice
-        default: self-hosted-preferred
-        options: [self-hosted-preferred, github-hosted]
-      wait_minutes:
-        description: "Maximum availability wait (0-30 minutes)"
-        type: number
-        default: 30
 
 permissions:
   contents: read
@@ -27,33 +17,11 @@ concurrency:
   queue: max
 
 jobs:
-  runner-selection:
-    uses: DatomerAB/par-releases/.github/workflows/select-runner.yml@d2839636e84e6a6816f2c7b6d8df885dbbaefbf2
-    with:
-      runner_preference: ${{ inputs.runner_preference || vars.RUNNER_PREFERENCE || 'self-hosted-preferred' }}
-      self_hosted_labels: '["self-hosted"]'
-      controller_labels: '["self-hosted"]'
-      github_hosted_label: ubuntu-latest
-      wait_minutes: ${{ fromJSON(github.event.inputs.wait_minutes || vars.RUNNER_WAIT_MINUTES || '30') }}
-    secrets:
-      runner_check_token: ${{ secrets.SELF_HOSTED_RUNNER_CHECK_TOKEN }}
-    permissions:
-      actions: read
-
   notify:
-    needs: runner-selection
     if: github.event_name == 'pull_request'
-    runs-on: ${{ fromJSON(needs.runner-selection.outputs.runs_on) }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Ensure PowerShell is available on macOS
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-          if ! command -v pwsh >/dev/null 2>&1; then
-            brew install --cask powershell
-          fi
 
       - name: Post to Slack
         shell: pwsh
