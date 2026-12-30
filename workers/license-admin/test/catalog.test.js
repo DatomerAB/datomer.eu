@@ -61,6 +61,17 @@ test('creates a Pär product and immutable first tier revision with audit statem
   assert.equal(db.batches[1].length, 2)
 })
 
+test('rejects tier limits that cannot be verified by V2 consumers', async () => {
+  const db = new FakeCatalogD1()
+  await assert.rejects(createTier(db, {
+    product_id: 'par',
+    tier_id: 'pro',
+    display_name: 'Pro',
+    entitlements: { features: ['chat'], limits: { max_profiles: 3 } },
+  }, actor), (error) => error instanceof CatalogApiError && error.status === 400)
+  assert.equal(db.batches.length, 0)
+})
+
 test('requires a valid provider price ID for recurring offers', async () => {
   const db = new FakeCatalogD1()
   await assert.rejects(

@@ -1,4 +1,5 @@
 import { signLicense } from './signing.js'
+import { validEntitlements } from './entitlements.js'
 
 export class LicenseApiError extends Error {
   constructor(status, message) {
@@ -69,10 +70,84 @@ function auditStatement(db, { licenseId, actor, role, action, entityType, entity
   `).bind(licenseId, actor, role, action, entityType, entityId, reason, createdAt)
 }
 
-function requireSigner(env) {
-  if (!env?.LICENSE_V2_SIGNING_KEY_PEM || !env?.LICENSE_V2_KEY_ID) {
-    throw new LicenseApiError(503, 'V2 license signing is not configured')
+function requireSigner(env, productId) {
+  const unavailable = () => new LicenseApiError(503, 'V2 license signing is not configured')
+  const mode = env?.LICENSE_SIGNING_MODE || 'shared'
+  if (mode === 'shared') {
+    if (!env?.LICENSE_V2_SIGNING_KEY_PEM || !env?.LICENSE_V2_KEY_ID) throw unavailable()
+    return { privateKeyPem: env.LICENSE_V2_SIGNING_KEY_PEM, keyId: env.LICENSE_V2_KEY_ID }
   }
+  if (mode !== 'per-product') throw unavailable()
+
+  let bindings
+  try {
+    bindings = JSON.parse(env.LICENSE_PRODUCT_SIGNERS)
+  } catch {
+    throw unavailable()
+  }
+  if (!bindings || typeof bindings !== 'object' || Array.isArray(bindings)) throw unavailable()
+  const entries = Object.entries(bindings)
+  if (entries.some(([id, name]) =>
+    !PRODUCT_ID_PATTERN.test(id)
+    || typeof name !== 'string'
+    || (name !== 'legacy-par' && !/^LICENSE_V2_SIGNER_[A-Z0-9_]+$/.test(name))
+    || (name === 'legacy-par' && id !== 'par')
+  )) throw unavailable()
+  if (new Set(entries.map(([, name]) => name)).size !== entries.length) throw unavailable()
+
+  const binding = Object.hasOwn(bindings, productId) ? bindings[productId] : undefined
+  if (binding === 'legacy-par') {
+    if (!env.LICENSE_V2_SIGNING_KEY_PEM || !env.LICENSE_V2_KEY_ID) throw unavailable()
+    return { privateKeyPem: env.LICENSE_V2_SIGNING_KEY_PEM, keyId: env.LICENSE_V2_KEY_ID }
+  }
+  if (!binding || typeof env[binding] !== 'string') throw unavailable()
+  let signer
+  try {
+    signer = JSON.parse(env[binding])
+  } catch {
+    throw unavailable()
+  }
+  if (!signer || typeof signer !== 'object' || Array.isArray(signer)
+    || typeof signer.privateKeyPem !== 'string' || !signer.privateKeyPem.trim()
+    || typeof signer.keyId !== 'string' || !signer.keyId
+    || signer.keyId !== signer.keyId.trim() || signer.keyId.length > 128) {
+    throw unavailable()
+  }
+  return { privateKeyPem: signer.privateKeyPem, keyId: signer.keyId }
+}
+
+export function signingStatus(env) {
+  const legacyStatus = {
+    private_key_present: typeof env?.LICENSE_V2_SIGNING_KEY_PEM === 'string'
+      && env.LICENSE_V2_SIGNING_KEY_PEM.length > 0,
+    key_id_present: typeof env?.LICENSE_V2_KEY_ID === 'string'
+      && env.LICENSE_V2_KEY_ID.length > 0,
+  }
+  if (!env?.LICENSE_SIGNING_MODE || env.LICENSE_SIGNING_MODE === 'shared') {
+    return legacyStatus
+  }
+  if (env.LICENSE_SIGNING_MODE !== 'per-product') {
+    return { ...legacyStatus, mode: 'invalid', configured_products: [] }
+  }
+  let bindings
+  try {
+    bindings = JSON.parse(env.LICENSE_PRODUCT_SIGNERS)
+  } catch {
+    return { ...legacyStatus, mode: 'per-product', configured_products: [], configuration_valid: false }
+  }
+  if (!bindings || typeof bindings !== 'object' || Array.isArray(bindings)) {
+    return { ...legacyStatus, mode: 'per-product', configured_products: [], configuration_valid: false }
+  }
+  const configured = []
+  for (const productId of Object.keys(bindings)) {
+    try {
+      requireSigner(env, productId)
+      configured.push(productId)
+    } catch (error) {
+      if (!(error instanceof LicenseApiError)) throw error
+    }
+  }
+  return { ...legacyStatus, mode: 'per-product', configured_products: configured }
 }
 
 export async function listLicenses(db, { productId, status } = {}) {
@@ -95,7 +170,6 @@ export async function listLicenses(db, { productId, status } = {}) {
 }
 
 export async function issueLicense(db, env, command, actor) {
-  requireSigner(env)
   if (!command || typeof command !== 'object' || Array.isArray(command)) {
     throw new LicenseApiError(400, 'A JSON license request is required')
   }
@@ -107,6 +181,7 @@ export async function issueLicense(db, env, command, actor) {
   if (typeof tierRevisionId !== 'string' || !UUID_PATTERN.test(tierRevisionId)) {
     throw new LicenseApiError(400, 'Invalid tier_revision_id')
   }
+  const signer = requireSigner(env, productId)
 
   const subject = normalizeSubject(command.subject)
   const now = new Date().toISOString()
@@ -131,6 +206,9 @@ export async function issueLicense(db, env, command, actor) {
   }
 
   const entitlements = parseEntitlements(tier.entitlements_json)
+  if (!validEntitlements(entitlements)) {
+    throw new LicenseApiError(409, 'Stored tier entitlements are incompatible with V2 licenses')
+  }
   const licenseId = crypto.randomUUID()
   const issuedAt = new Date().toISOString()
   const license = {
@@ -159,10 +237,7 @@ export async function issueLicense(db, env, command, actor) {
     entitlements,
     validFrom,
     validUntil,
-  }, {
-    privateKeyPem: env.LICENSE_V2_SIGNING_KEY_PEM,
-    keyId: env.LICENSE_V2_KEY_ID,
-  })
+  }, signer)
 
   await db.batch([
     db.prepare(`
@@ -199,7 +274,6 @@ export async function issueLicense(db, env, command, actor) {
 }
 
 export async function reissueLicense(db, env, licenseId, actor) {
-  requireSigner(env)
   if (!UUID_PATTERN.test(licenseId)) throw new LicenseApiError(400, 'Invalid license ID')
   const row = await db.prepare(
     'SELECT * FROM license_records WHERE license_id = ?'
@@ -208,6 +282,10 @@ export async function reissueLicense(db, env, licenseId, actor) {
   if (row.status !== 'active') throw new LicenseApiError(409, 'Revoked license cannot be reissued')
 
   const record = asLicense(row)
+  if (!validEntitlements(record.entitlements)) {
+    throw new LicenseApiError(409, 'Stored license entitlements are incompatible with V2 licenses')
+  }
+  const signer = requireSigner(env, record.product_id)
   const token = await signLicense({
     subject: record.subject,
     productId: record.product_id,
@@ -217,10 +295,7 @@ export async function reissueLicense(db, env, licenseId, actor) {
     entitlements: record.entitlements,
     validFrom: record.valid_from,
     validUntil: record.valid_until,
-  }, {
-    privateKeyPem: env.LICENSE_V2_SIGNING_KEY_PEM,
-    keyId: env.LICENSE_V2_KEY_ID,
-  })
+  }, signer)
 
   const auditResult = await db.prepare(`
     INSERT INTO license_admin_audit (

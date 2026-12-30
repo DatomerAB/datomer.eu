@@ -112,6 +112,26 @@ test('returns only normalized identity and assigned roles', async () => {
   })
 })
 
+test('reports configured product signers without revealing secrets', async () => {
+  const env = {
+    ...envWithRoles(['license-reader']),
+    LICENSE_SIGNING_MODE: 'per-product',
+    LICENSE_PRODUCT_SIGNERS: JSON.stringify({ par: 'legacy-par', kit: 'LICENSE_V2_SIGNER_KIT' }),
+    LICENSE_V2_SIGNING_KEY_PEM: 'private-test-material',
+    LICENSE_V2_KEY_ID: 'par-key',
+    LICENSE_V2_SIGNER_KIT: JSON.stringify({ privateKeyPem: 'other-private-material', keyId: 'kit-key' }),
+  }
+  const response = await worker.fetch(request(), env, contextFor())
+  const body = await response.json()
+  assert.deepEqual(body.signing_configuration, {
+    private_key_present: true,
+    key_id_present: true,
+    mode: 'per-product',
+    configured_products: ['par', 'kit'],
+  })
+  assert.doesNotMatch(JSON.stringify(body), /private-test-material|other-private-material|par-key|kit-key/)
+})
+
 test('loads identity from a valid Cloudflare Access JWT when ctx.access is unavailable', async () => {
   const { token, publicJwk } = await signedAccessToken()
   const env = {
