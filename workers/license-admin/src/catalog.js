@@ -1,3 +1,5 @@
+import { validEntitlements } from './entitlements.js'
+
 export class CatalogApiError extends Error {
   constructor(status, message) {
     super(message)
@@ -178,14 +180,8 @@ export async function createTier(db, input, actor) {
     throw new CatalogApiError(400, 'tier_id and display_name are required')
   }
   const entitlements = requireObject(body.entitlements, 'entitlements must be an object')
-  if (!Array.isArray(entitlements.features) || !entitlements.features.every((feature) => typeof feature === 'string')) {
-    throw new CatalogApiError(400, 'entitlements.features must be an array of strings')
-  }
-  if (new Set(entitlements.features).size !== entitlements.features.length) {
-    throw new CatalogApiError(400, 'Entitlement feature IDs must be unique')
-  }
-  if (!entitlements.limits || typeof entitlements.limits !== 'object' || Array.isArray(entitlements.limits)) {
-    throw new CatalogApiError(400, 'entitlements.limits must be an object')
+  if (!validEntitlements(entitlements)) {
+    throw new CatalogApiError(400, 'Entitlements require unique feature IDs and limits with integer value and unit')
   }
   const product = await db.prepare(
     "SELECT 1 AS found FROM license_products WHERE product_id = ? AND status = 'active'"

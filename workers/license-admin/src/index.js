@@ -14,6 +14,7 @@ import {
   listLicenses,
   reissueLicense,
   revokeLicense,
+  signingStatus,
 } from './licenses.js'
 import { changeAdminRole, listAdminRoles, RoleApiError } from './roles.js'
 
@@ -50,12 +51,7 @@ export default {
     if (request.method === 'GET' && url.pathname === '/api/me') {
       return jsonResponse({
         ...loaded.principal,
-        signing_configuration: {
-          private_key_present: typeof env.LICENSE_V2_SIGNING_KEY_PEM === 'string'
-            && env.LICENSE_V2_SIGNING_KEY_PEM.length > 0,
-          key_id_present: typeof env.LICENSE_V2_KEY_ID === 'string'
-            && env.LICENSE_V2_KEY_ID.length > 0,
-        },
+        signing_configuration: signingStatus(env),
       })
     }
 

@@ -35,14 +35,14 @@ class FakeD1 {
       return null
     }
     if (sql.includes('FROM license_tier_revisions AS t')) {
-      if (values[0] !== tierRevisionId || values[1] !== 'par') return null
+      if (values[0] !== tierRevisionId || !['par', 'kit'].includes(values[1])) return null
       return {
         tier_revision_id: tierRevisionId,
-        product_id: 'par',
+        product_id: values[1],
         tier_id: 'plus',
         revision: 1,
         available: 1,
-        entitlements_json: JSON.stringify({ features: ['history'], limits: {} }),
+        entitlements_json: this.entitlementsJson || JSON.stringify({ features: ['history'], limits: {} }),
         product_status: 'active',
       }
     }
@@ -245,4 +245,65 @@ test('license issuance fails closed when the V2 signer is not configured', async
 
   assert.equal(response.status, 503)
   assert.deepEqual(await response.json(), { error: 'V2 license signing is not configured' })
+})
+
+test('does not issue an invalid stored tier snapshot', async () => {
+  const { env } = makeEnvironment()
+  env.LICENSE_DB.entitlementsJson = JSON.stringify({ features: ['chat'], limits: { max_profiles: 3 } })
+  const response = await worker.fetch(new Request('https://admin.products.datomer.eu/api/licenses', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ product_id: 'par', tier_revision_id: tierRevisionId, subject: 'internal-test' }),
+  }), env, accessContext())
+  assert.equal(response.status, 409)
+  assert.deepEqual(await response.json(), { error: 'Stored tier entitlements are incompatible with V2 licenses' })
+  assert.equal(env.LICENSE_DB.records.size, 0)
+})
+
+test('production uses the configured signer for each product and reissue', async () => {
+  const { env, publicKey: parPublicKey } = makeEnvironment()
+  const { privateKey, publicKey: kitPublicKey } = generateKeyPairSync('ec', { namedCurve: 'prime256v1' })
+  env.LICENSE_SIGNING_MODE = 'per-product'
+  env.LICENSE_PRODUCT_SIGNERS = JSON.stringify({ par: 'legacy-par', kit: 'LICENSE_V2_SIGNER_KIT' })
+  env.LICENSE_V2_SIGNER_KIT = JSON.stringify({
+    privateKeyPem: privateKey.export({ type: 'pkcs8', format: 'pem' }).toString(),
+    keyId: 'kit-key',
+  })
+
+  async function issue(product) {
+    const response = await worker.fetch(new Request('https://admin.products.datomer.eu/api/licenses', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product_id: product, tier_revision_id: tierRevisionId, subject: 'internal-test' }),
+    }), env, accessContext())
+    return { status: response.status, body: await response.json() }
+  }
+  function verifyToken(token, publicKey, keyId) {
+    const [header, payload, signature] = token.split('.')
+    assert.equal(JSON.parse(Buffer.from(header, 'base64url')).kid, keyId)
+    assert.equal(verify('sha256', Buffer.from(`${header}.${payload}`),
+      { key: publicKey, dsaEncoding: 'ieee-p1363' }, Buffer.from(signature, 'base64url')), true)
+  }
+
+  const par = await issue('par')
+  const kit = await issue('kit')
+  assert.equal(par.status, 201)
+  assert.equal(kit.status, 201)
+  verifyToken(par.body.token, parPublicKey, 'test-key')
+  verifyToken(kit.body.token, kitPublicKey, 'kit-key')
+  const reissue = await worker.fetch(new Request(
+    `https://admin.products.datomer.eu/api/licenses/${kit.body.record.license_id}/reissue`,
+    { method: 'POST' }
+  ), env, accessContext())
+  assert.equal(reissue.status, 200)
+  verifyToken((await reissue.json()).token, kitPublicKey, 'kit-key')
+
+  delete env.LICENSE_V2_SIGNER_KIT
+  assert.equal((await issue('kit')).status, 503)
+  env.LICENSE_V2_SIGNER_KIT = JSON.stringify({ privateKeyPem: 'test', keyId: ' kit-key ' })
+  assert.equal((await issue('kit')).status, 503)
+  env.LICENSE_PRODUCT_SIGNERS = JSON.stringify({ par: 'legacy-par', kit: 'legacy-par' })
+  assert.equal((await issue('kit')).status, 503)
+  env.LICENSE_PRODUCT_SIGNERS = JSON.stringify({ par: 'legacy-par' })
+  assert.equal((await issue('kit')).status, 503)
 })
