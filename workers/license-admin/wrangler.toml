@@ -53,7 +53,7 @@ preview_urls = false
 ACCESS_TEAM_DOMAIN = "https://datomer-eu-pages.cloudflareaccess.com"
 ACCESS_POLICY_AUD = "703d9c61667301c152a3b12db4d27fc262cbc994e41ab3ace1fc66d7d6716d1e"
 LICENSE_SIGNING_MODE = "per-product"
-LICENSE_PRODUCT_SIGNERS = '{"par":"legacy-par","coding-agent-kit":"LICENSE_V2_SIGNER_CODING_AGENT_KIT"}'
+LICENSE_PRODUCT_SIGNERS = '{"par":"legacy-par","coding-agent-kit":"LICENSE_V2_SIGNER_CODING_AGENT_KIT","email-sender":"LICENSE_V2_SIGNER_EMAIL_SENDER"}'
 
 [[env.production.routes]]
 pattern = "admin.products.datomer.eu"
