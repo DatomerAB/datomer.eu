@@ -84,15 +84,6 @@
       "use_case": "General instruction-following and chat"
     },
     {
-      "short_name": "qwen2.5 coder 7b q8 0",
-      "authors": "ggml-org",
-      "license": "apache-2.0",
-      "license_url": "https://huggingface.co/ggml-org/Qwen2.5-Coder-7B-Q8_0-GGUF/blob/main/LICENSE",
-      "source_url": "https://huggingface.co/ggml-org/Qwen2.5-Coder-7B-Q8_0-GGUF",
-      "filename": "qwen2.5-coder-7b-q8_0.gguf",
-      "use_case": "General instruction-following and chat"
-    },
-    {
       "short_name": "APUS OpenJev v1 9B.Q4 K M",
       "authors": "prithivMLmods",
       "license": "apache-2.0",
@@ -201,15 +192,6 @@
       "use_case": "General instruction-following and chat"
     },
     {
-      "short_name": "qwen2.5 coder 7b q4 k m",
-      "authors": "itlwas",
-      "license": "apache-2.0",
-      "license_url": "https://huggingface.co/itlwas/Qwen2.5-Coder-7B-Q4_K_M-GGUF/blob/main/LICENSE",
-      "source_url": "https://huggingface.co/itlwas/Qwen2.5-Coder-7B-Q4_K_M-GGUF",
-      "filename": "qwen2.5-coder-7b-q4_k_m.gguf",
-      "use_case": "General instruction-following and chat"
-    },
-    {
       "short_name": "NeoHorse 1 4B.Q4 K M",
       "authors": "prithivMLmods",
       "license": "apache-2.0",
@@ -234,15 +216,6 @@
       "license_url": "https://huggingface.co/Edge-Quant/Nanbeige4.1-3B-Q8_0-GGUF/blob/main/LICENSE",
       "source_url": "https://huggingface.co/Edge-Quant/Nanbeige4.1-3B-Q8_0-GGUF",
       "filename": "nanbeige4.1-3b-q8_0.gguf",
-      "use_case": "General instruction-following and chat"
-    },
-    {
-      "short_name": "qwen2.5 coder 1.5b q8 0",
-      "authors": "ggml-org",
-      "license": "apache-2.0",
-      "license_url": "https://huggingface.co/ggml-org/Qwen2.5-Coder-1.5B-Q8_0-GGUF/blob/main/LICENSE",
-      "source_url": "https://huggingface.co/ggml-org/Qwen2.5-Coder-1.5B-Q8_0-GGUF",
-      "filename": "qwen2.5-coder-1.5b-q8_0.gguf",
       "use_case": "General instruction-following and chat"
     }
   ],
