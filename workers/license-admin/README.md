@@ -64,11 +64,12 @@ The `legacy-par` mapping permits only Pär to use the existing V2
 `LICENSE_V2_SIGNING_KEY_PEM` and `LICENSE_V2_KEY_ID` pair. Confirm that pair
 matches the released Pär verifier before changing it. Coding Agent Kit and
 Email Sender use separate `LICENSE_V2_SIGNER_CODING_AGENT_KIT` and
-`LICENSE_V2_SIGNER_EMAIL_SENDER` secrets. Synthetic Data Generator uses
-`LICENSE_V2_SIGNER_SYNTHETIC_DATA_GENERATOR`. Add any other product to the map
-only after its product-specific secret is configured and the matching public
-key is in the released verifier. Missing or invalid configurations reject
-issuance and reissue.
+`LICENSE_V2_SIGNER_EMAIL_SENDER` secrets. Synthetic Data Generator and Test
+Case Generator use `LICENSE_V2_SIGNER_SYNTHETIC_DATA_GENERATOR` and
+`LICENSE_V2_SIGNER_TEST_CASE_GENERATOR`, respectively. Add any other product
+to the map only after its product-specific secret is configured and the
+matching public key is in the released verifier. Missing or invalid
+configurations reject issuance and reissue.
 
 Before deploying this per-product configuration, inventory all existing
 production products. Until each has its own configured signer, issuance and
