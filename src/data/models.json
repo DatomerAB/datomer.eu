@@ -84,15 +84,6 @@
       "use_case": "General instruction-following and chat"
     },
     {
-      "short_name": "APUS OpenJev v1 9B.Q4 K M",
-      "authors": "prithivMLmods",
-      "license": "apache-2.0",
-      "license_url": "https://huggingface.co/prithivMLmods/APUS-OpenJev-v1-9B-GGUF/blob/main/LICENSE",
-      "source_url": "https://huggingface.co/prithivMLmods/APUS-OpenJev-v1-9B-GGUF",
-      "filename": "APUS-OpenJev-v1-9B.Q4_K_M.gguf",
-      "use_case": "General instruction-following and chat"
-    },
-    {
       "short_name": "qwen2.5 coder 14b instruct q4 k m",
       "authors": "itlwas",
       "license": "apache-2.0",
