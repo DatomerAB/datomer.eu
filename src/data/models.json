@@ -3,12 +3,12 @@
   "generated_by": "agent/license_attribution_agent.py",
   "bundled": [
     {
-      "short_name": "qwen2.5 coder 3b instruct q4 k m",
-      "authors": "bocalan",
-      "license": "other",
-      "license_url": "https://huggingface.co/bocalan/Qwen2.5-Coder-3B-Instruct-Q4_K_M-GGUF/blob/main/LICENSE",
-      "source_url": "https://huggingface.co/bocalan/Qwen2.5-Coder-3B-Instruct-Q4_K_M-GGUF",
-      "filename": "qwen2.5-coder-3b-instruct-q4_k_m.gguf",
+      "short_name": "Qwen3.5 4B Q4 K M",
+      "authors": "Qwen (GGUF by unsloth)",
+      "license": "apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/LICENSE",
+      "source_url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF",
+      "filename": "Qwen3.5-4B-Q4_K_M.gguf",
       "use_case": "General instruction-following and chat"
     },
     {
@@ -129,15 +129,6 @@
       "use_case": "General instruction-following and chat"
     },
     {
-      "short_name": "VibeThinker 3B.Q4 K M",
-      "authors": "prithivMLmods",
-      "license": "mit",
-      "license_url": "https://huggingface.co/prithivMLmods/VibeThinker-3B-GGUF/blob/main/LICENSE",
-      "source_url": "https://huggingface.co/prithivMLmods/VibeThinker-3B-GGUF",
-      "filename": "VibeThinker-3B.Q4_K_M.gguf",
-      "use_case": "General instruction-following and chat"
-    },
-    {
       "short_name": "qwen3 0.6b fp16",
       "authors": "gvij",
       "license": "apache-2.0",
@@ -171,15 +162,6 @@
       "license_url": "https://huggingface.co/ATH-MaaS/Marco-DeepResearch-8B-i1-GGUF/blob/main/LICENSE",
       "source_url": "https://huggingface.co/ATH-MaaS/Marco-DeepResearch-8B-i1-GGUF",
       "filename": "Marco-DeepResearch-8B-i1-Q4_K_M.gguf",
-      "use_case": "General instruction-following and chat"
-    },
-    {
-      "short_name": "Ornstein Hermes 3.6 27b SABER",
-      "authors": "GestaltLabs",
-      "license": "other",
-      "license_url": "https://huggingface.co/GestaltLabs/Ornstein-Hermes-3.6-27B-SABER-GGUF/blob/main/LICENSE",
-      "source_url": "https://huggingface.co/GestaltLabs/Ornstein-Hermes-3.6-27B-SABER-GGUF",
-      "filename": "Ornstein-Hermes-3.6-27b-SABER-Q4_K_M.gguf",
       "use_case": "General instruction-following and chat"
     },
     {
