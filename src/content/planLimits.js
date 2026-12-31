@@ -2,6 +2,7 @@
 // config/sales_tier_packages.json. Values are [Free, Plus, Pro]; -1 means no limit.
 export const planLimits = [
   { key: 'max_messages_per_day', en: 'Chat replies per day', sv: 'Chattsvar per dag', values: [50, 500, 1000] },
+  { key: 'message_grace_replies', en: 'Extra replies over 24 hours, once a month, when the daily ones run out', sv: 'Extra svar under 24 timmar, en gång i månaden, när dagens är slut', values: [25, 25, 25] },
   { key: 'max_web_searches_per_day', en: 'Web searches per day', sv: 'Webbsökningar per dag', values: [10, 100, 250] },
   { key: 'max_images_per_month', en: 'Images analysed per month', sv: 'Analyserade bilder per månad', values: [10, 200, 500] },
   { key: 'max_files_per_day', en: 'Files analysed per day', sv: 'Analyserade filer per dag', values: [5, 50, 150] },

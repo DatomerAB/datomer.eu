@@ -163,6 +163,7 @@ export const translations = {
     pricingFeatures: {
       free: [
         'Chat on your device with local AI models (GGUF or Ollama)',
+        '50 chat replies a day, plus 25 extra over 24 hours, once a month, when the daily ones run out',
         'Saved conversations, with the last 30 days recalled automatically',
         'Automatic model choice, and search by meaning',
         'Web search, files, images and documents, within Free limits',
@@ -202,7 +203,7 @@ export const translations = {
       headline: 'Check Your Computer Before You Download.',
       macTitle: 'Mac beta',
       macItems: [
-        'macOS 11 (Big Sur) or later',
+        'macOS 12 (Monterey) or later',
         'Apple Silicon Mac (M1 or newer)',
         '8 GB RAM minimum (16 GB recommended)',
         'About 10 GB free disk space for the app and a model; larger models need more',
@@ -247,7 +248,7 @@ export const translations = {
       waitlistPlaceholder: 'Enter your email',
       joinWaitlist: 'Join Waitlist',
       waitlistHint: 'Get notified about beta spots, updates, and launch notes.',
-      disclaimer: 'Mac beta: requires macOS 11 or later and an Apple-chip Mac, M1 or newer. Not for Intel Macs. See the setup guide for other downloads.',
+      disclaimer: 'Mac beta: requires macOS 12 or later and an Apple-chip Mac, M1 or newer. Not for Intel Macs. See the setup guide for other downloads.',
     },
     waitlist: {
       sending: 'Joining…',
@@ -587,6 +588,7 @@ export const translations = {
     pricingFeatures: {
       free: [
         'Chatta på din egen enhet med lokala AI-modeller (GGUF eller Ollama)',
+        '50 chattsvar per dag, plus 25 extra under 24 timmar, en gång i månaden, när dagens är slut',
         'Sparade konversationer, där de senaste 30 dagarna återkallas automatiskt',
         'Automatiskt modellval och sökning efter innebörd',
         'Webbsökning, filer, bilder och dokument inom gränserna för Gratis',
@@ -626,7 +628,7 @@ export const translations = {
       headline: 'Kontrollera Din Dator Innan Du Laddar Ner.',
       macTitle: 'Mac-beta',
       macItems: [
-        'macOS 11 (Big Sur) eller senare',
+        'macOS 12 (Monterey) eller senare',
         'Apple Silicon Mac (M1 eller nyare)',
         '8 GB RAM minimum (16 GB rekommenderas)',
         'Cirka 10 GB ledigt diskutrymme för appen och en modell; större modeller behöver mer',
@@ -671,7 +673,7 @@ export const translations = {
       waitlistPlaceholder: 'Ange din e-post',
       joinWaitlist: 'Gå med i väntelistan',
       waitlistHint: 'Få besked om betaplatser, uppdateringar och lanseringsnoteringar.',
-      disclaimer: 'Mac-beta: kräver macOS 11 eller senare och en Mac med Apple-chip, M1 eller senare. Inte för Intel-Mac. Se installationsguiden för andra nedladdningar.',
+      disclaimer: 'Mac-beta: kräver macOS 12 eller senare och en Mac med Apple-chip, M1 eller senare. Inte för Intel-Mac. Se installationsguiden för andra nedladdningar.',
     },
     waitlist: {
       sending: 'Går med…',
