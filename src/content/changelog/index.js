@@ -1,5 +1,13 @@
 import { marked } from 'marked'
 import { demoteHeadings } from '../../lib/demoteHeadings.js'
+import par_0_1_9_beta_2026123103 from './2026-12-31-par-0.1.9-beta.2026123103.md?raw'
+import par_0_1_9_beta_2026123103_sv from './2026-12-31-par-0.1.9-beta.2026123103.sv.md?raw'
+import par_0_1_9_beta_2026123102 from './2026-12-31-par-0.1.9-beta.2026123102.md?raw'
+import par_0_1_9_beta_2026123102_sv from './2026-12-31-par-0.1.9-beta.2026123102.sv.md?raw'
+import par_0_1_9_beta_2026122902 from './2026-12-30-par-0.1.9-beta.2026122902.md?raw'
+import par_0_1_9_beta_2026122902_sv from './2026-12-30-par-0.1.9-beta.2026122902.sv.md?raw'
+import par_0_1_9_beta_2026101602 from './2026-10-16-par-0.1.9-beta.2026101602.md?raw'
+import par_0_1_9_beta_2026101602_sv from './2026-10-16-par-0.1.9-beta.2026101602.sv.md?raw'
 import par_0_1_9_beta_2026100801 from './2026-10-08-par-0.1.9-beta.2026100801.md?raw'
 import par_0_1_9_beta_2026100202 from './2026-10-02-par-0.1.9-beta.2026100202.md?raw'
 import par_0_1_9_beta_2026092401 from './2026-09-25-par-0.1.9-beta.2026092401.md?raw'
@@ -19,6 +27,34 @@ import launch from './2026-08-23-launch.md?raw'
 import beta from './2026-08-20-beta.md?raw'
 
 const posts = [
+  {
+    slug: 'par-0.1.9-beta.2026123103',
+    date: '2026-12-31',
+    title: 'Pär v0.1.9-beta.2026123103',
+    raw: par_0_1_9_beta_2026123103,
+    rawSv: par_0_1_9_beta_2026123103_sv,
+  },
+  {
+    slug: 'par-0.1.9-beta.2026123102',
+    date: '2026-12-31',
+    title: 'Pär v0.1.9-beta.2026123102',
+    raw: par_0_1_9_beta_2026123102,
+    rawSv: par_0_1_9_beta_2026123102_sv,
+  },
+  {
+    slug: 'par-0.1.9-beta.2026122902',
+    date: '2026-12-30',
+    title: 'Pär v0.1.9-beta.2026122902',
+    raw: par_0_1_9_beta_2026122902,
+    rawSv: par_0_1_9_beta_2026122902_sv,
+  },
+  {
+    slug: 'par-0.1.9-beta.2026101602',
+    date: '2026-10-16',
+    title: 'Pär v0.1.9-beta.2026101602',
+    raw: par_0_1_9_beta_2026101602,
+    rawSv: par_0_1_9_beta_2026101602_sv,
+  },
   {
     slug: 'par-0.1.9-beta.2026100801',
     date: '2026-10-08',
@@ -117,10 +153,14 @@ const posts = [
   },
 ].sort((a, b) => b.date.localeCompare(a.date))
 
-export function getChangelogPosts() {
-  return posts.map((post) => ({
-    ...post,
-    // Post titles are already <h2>, so body headings start at <h3>.
-    html: demoteHeadings(marked.parse(post.raw), 2),
-  }))
+export function getChangelogPosts(lang = 'en') {
+  return posts.map(({ raw, rawSv, ...post }) => {
+    const swedish = lang === 'sv' && Boolean(rawSv)
+    return {
+      ...post,
+      lang: swedish ? 'sv' : 'en',
+      // Post titles are already <h2>, so body headings start at <h3>.
+      html: demoteHeadings(marked.parse(swedish ? rawSv : raw), 2),
+    }
+  })
 }
