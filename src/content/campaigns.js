@@ -9,7 +9,7 @@ export const campaigns = {
       benefitsTitle: 'Things to explore',
       benefits: [
         ['Talk through an idea', 'Ask questions, draft a reply, or find a clearer way to explain something.'],
-        ['Work with your notes', 'With Plus or above, attach supported notes or PDFs and ask questions about them. Check the answers against the original.'],
+        ['Work with your notes', 'Attach supported notes or PDFs and ask questions about them, within your plan’s daily file limit. Check the answers against the original.'],
         ['Stay in control', 'Local models run on your Mac. Optional web search and connected services use the internet when you choose them.'],
       ],
       requirementsTitle: 'Before you download',
@@ -30,7 +30,7 @@ export const campaigns = {
       benefitsTitle: 'Saker att utforska',
       benefits: [
         ['Bolla en idé', 'Ställ frågor, skriv ett utkast till ett svar eller hitta ett tydligare sätt att förklara något.'],
-        ['Arbeta med dina anteckningar', 'Med Plus eller högre kan du bifoga anteckningar eller PDF-filer som stöds och ställa frågor om dem. Kontrollera svaren mot originalet.'],
+        ['Arbeta med dina anteckningar', 'Bifoga anteckningar eller PDF-filer som stöds och ställ frågor om dem, inom abonnemangets dagliga gräns för filer. Kontrollera svaren mot originalet.'],
         ['Behåll kontrollen', 'Lokala modeller körs på din Mac. Valfri webbsökning och anslutna tjänster använder internet när du väljer dem.'],
       ],
       requirementsTitle: 'Innan du laddar ner',
