@@ -353,6 +353,8 @@ Every email sent by the site should look like it comes from Pär by Datomer, add
 
 ### Scenario E10: Purchase Plus or Pro
 
+> Paused: online purchase is not offered and license keys are issued by hand. The pricing buttons **Ask about Plus** and **Ask about Pro** open the contact form.
+
 #### Steps
 1. Scroll to the pricing section.
 2. Click **Get Plus** or **Get Pro**.
@@ -567,6 +569,8 @@ Check whether the pricing section is understandable and credible.
 ---
 
 ## Scenario 4: Purchase flow for Plus plan
+
+> Paused with scenario 5: verify instead that **Ask about Plus** and **Ask about Pro** open the contact form and that no checkout starts.
 
 ### Objective
 Test the checkout path for the Plus monthly or yearly plan.

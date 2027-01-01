@@ -7,7 +7,7 @@ import { LanguageSwitcher } from './components/LanguageSwitcher.jsx'
 import { DownloadForm } from './components/DownloadForm.jsx'
 import { BetaDownloads } from './components/BetaDownloads.jsx'
 import { useBetaDownloads } from './lib/betaDownloads.js'
-import { PaymentButton } from './components/PaymentButton.jsx'
+import { PlanLimits } from './components/PlanLimits.jsx'
 import { WaitlistForm } from './components/WaitlistForm.jsx'
 import { NewsletterForm } from './components/NewsletterForm.jsx'
 import { CookieConsent, CookieSettingsButton, LinkedInPrivacyNotice } from './components/CookieConsent.jsx'
@@ -39,14 +39,6 @@ const COMPANY = {
   city: 'Farsta',
   country: 'Sweden',
   domain: 'datomer.eu',
-}
-
-// Stripe price IDs (test-mode placeholders). Replace with real Stripe price IDs in Cloudflare Pages secrets/env.
-const STRIPE_PRICE_IDS = {
-  plusMonthly: import.meta.env.VITE_STRIPE_PLUS_MONTHLY || '',
-  plusYearly: import.meta.env.VITE_STRIPE_PLUS_YEARLY || '',
-  proMonthly: import.meta.env.VITE_STRIPE_PRO_MONTHLY || '',
-  proYearly: import.meta.env.VITE_STRIPE_PRO_YEARLY || '',
 }
 
 const FALLBACK_DOWNLOAD_URL =
@@ -264,15 +256,15 @@ function HomePage({ onDownload, downloadCatalog }) {
   ]
 
   const features = {
-    persistentMemory: { title: t('features.persistentMemory.title'), badge: t('features.persistentMemory.badge'), text: t('features.persistentMemory.text') },
-    contextGraph: { title: t('features.contextGraph.title'), badge: t('features.contextGraph.badge'), text: t('features.contextGraph.text') },
-    fileIntelligence: { title: t('features.fileIntelligence.title'), badge: t('features.fileIntelligence.badge'), text: t('features.fileIntelligence.text') },
-    integrations: { title: t('features.integrations.title'), badge: t('features.integrations.badge'), text: t('features.integrations.text') },
-    routines: { title: t('features.routines.title'), badge: t('features.routines.badge'), text: t('features.routines.text') },
-    modelRouting: { title: t('features.modelRouting.title'), badge: t('features.modelRouting.badge'), text: t('features.modelRouting.text') },
-    portability: { title: t('features.portability.title'), badge: t('features.portability.badge'), text: t('features.portability.text') },
-    homeHub: { title: t('features.homeHub.title'), badge: t('features.homeHub.badge'), text: t('features.homeHub.text') },
-    semanticCache: { title: t('features.semanticCache.title'), badge: t('features.semanticCache.badge'), text: t('features.semanticCache.text') },
+    persistentMemory: { title: t('features.persistentMemory.title'), text: t('features.persistentMemory.text') },
+    contextGraph: { title: t('features.contextGraph.title'), text: t('features.contextGraph.text') },
+    fileIntelligence: { title: t('features.fileIntelligence.title'), text: t('features.fileIntelligence.text') },
+    integrations: { title: t('features.integrations.title'), text: t('features.integrations.text') },
+    routines: { title: t('features.routines.title'), text: t('features.routines.text') },
+    modelRouting: { title: t('features.modelRouting.title'), text: t('features.modelRouting.text') },
+    portability: { title: t('features.portability.title'), text: t('features.portability.text') },
+    homeHub: { title: t('features.homeHub.title'), text: t('features.homeHub.text') },
+    semanticCache: { title: t('features.semanticCache.title'), text: t('features.semanticCache.text') },
   }
 
   const deployments = [
@@ -291,73 +283,48 @@ function HomePage({ onDownload, downloadCatalog }) {
   ]
 
   const [billingInterval, setBillingInterval] = useState('monthly')
+  const isYearly = billingInterval === 'yearly'
 
-  const plans = {
-    free: {
+  const pricing = [
+    {
+      id: 'free',
       name: t('pricing.free.name'),
       price: t('pricing.free.price'),
       period: t('pricing.free.period'),
-      highlight: false,
       cta: t('pricing.free.cta'),
       note: t('pricing.free.note'),
       items: t('pricingFeatures.free'),
-      priceId: '',
-      mode: 'subscription',
     },
-    plus: {
+    {
+      id: 'plus',
       name: t('pricing.plus.name'),
-      monthlyPrice: t('pricing.plus.price'),
-      yearlyPrice: t('pricing.plus.yearlyPrice'),
-      period: t('pricing.plus.period'),
-      yearlyPeriod: t('pricing.plus.yearlyPeriod'),
-      yearly: t('pricing.plus.yearly'),
-      monthly: t('pricing.plus.monthly'),
+      price: isYearly ? t('pricing.plus.yearlyPrice') : t('pricing.plus.price'),
+      period: isYearly ? t('pricing.plus.yearlyPeriod') : t('pricing.plus.period'),
+      alternative: isYearly ? t('pricing.plus.monthly') : t('pricing.plus.yearly'),
       highlight: true,
       cta: t('pricing.plus.cta'),
       items: t('pricingFeatures.plus'),
-      monthlyPriceId: STRIPE_PRICE_IDS.plusMonthly,
-      yearlyPriceId: STRIPE_PRICE_IDS.plusYearly,
-      mode: 'subscription',
     },
-    pro: {
+    {
+      id: 'pro',
       name: t('pricing.pro.name'),
-      monthlyPrice: t('pricing.pro.price'),
-      yearlyPrice: t('pricing.pro.yearlyPrice'),
-      period: t('pricing.pro.period'),
-      yearlyPeriod: t('pricing.pro.yearlyPeriod'),
-      yearly: t('pricing.pro.yearly'),
-      monthly: t('pricing.pro.monthly'),
-      highlight: false,
+      price: isYearly ? t('pricing.pro.yearlyPrice') : t('pricing.pro.price'),
+      period: isYearly ? t('pricing.pro.yearlyPeriod') : t('pricing.pro.period'),
+      alternative: isYearly ? t('pricing.pro.monthly') : t('pricing.pro.yearly'),
       cta: t('pricing.pro.cta'),
+      note: t('pricing.pro.note'),
       items: t('pricingFeatures.pro'),
-      monthlyPriceId: STRIPE_PRICE_IDS.proMonthly,
-      yearlyPriceId: STRIPE_PRICE_IDS.proYearly,
-      mode: 'subscription',
     },
-    enterprise: {
+    {
+      id: 'enterprise',
       name: t('pricing.enterprise.name'),
       price: t('pricing.enterprise.price'),
       period: t('pricing.enterprise.period'),
-      yearly: t('pricing.enterprise.yearly'),
-      highlight: false,
+      alternative: t('pricing.enterprise.yearly'),
       cta: t('pricing.enterprise.cta'),
       items: t('pricingFeatures.enterprise'),
-      priceId: '',
-      mode: 'subscription',
     },
-  }
-
-  const pricing = Object.values(plans).map((plan) => {
-    const isYearly = billingInterval === 'yearly'
-    const hasPriceIds = Boolean(plan.monthlyPriceId)
-    return {
-      ...plan,
-      price: isYearly ? plan.yearlyPrice : (plan.monthlyPrice ?? plan.price),
-      period: isYearly ? plan.yearlyPeriod : plan.period,
-      yearly: hasPriceIds ? (isYearly ? plan.monthly : plan.yearly) : plan.yearly,
-      priceId: hasPriceIds ? (isYearly ? plan.yearlyPriceId : plan.monthlyPriceId) : '',
-    }
-  })
+  ]
 
   const privacyFeatures = t('privacyHome.features')
 
@@ -555,22 +522,21 @@ function HomePage({ onDownload, downloadCatalog }) {
 
             <div className="pricing-grid">
               {pricing.map((plan) => (
-                <article key={plan.name} className={`pricing-card ${plan.highlight ? 'highlight' : ''}`}>
-                  {plan.highlight && <span className="popular-badge">{t('pricing.popularBadge')}</span>}
+                <article key={plan.id} className={`pricing-card ${plan.highlight ? 'highlight' : ''}`}>
                   <div className="pricing-header">
                     <h3>{formatHeading(plan.name)}</h3>
                     <div className="pricing-price">
                       <strong>{plan.price}</strong>
                       <span>{plan.period}</span>
                     </div>
-                    {plan.yearly && <span className="pricing-yearly">{plan.yearly}</span>}
+                    {plan.alternative && <span className="pricing-yearly">{plan.alternative}</span>}
                   </div>
                   <ul className="pricing-features">
                     {Array.isArray(plan.items) && plan.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                  {plan.name === t('pricing.free.name') ? (
+                  {plan.id === 'free' ? (
                     <button
                       type="button"
                       className="button button-primary"
@@ -578,7 +544,7 @@ function HomePage({ onDownload, downloadCatalog }) {
                     >
                       {plan.cta}
                     </button>
-                  ) : plan.name === t('pricing.enterprise.name') ? (
+                  ) : plan.id === 'enterprise' ? (
                     <Link
                       to="/contact"
                       className="button button-secondary"
@@ -586,18 +552,19 @@ function HomePage({ onDownload, downloadCatalog }) {
                       {plan.cta}
                     </Link>
                   ) : (
-                    <PaymentButton
-                      priceId={plan.priceId}
-                      mode={plan.mode}
+                    <Link
+                      to={`/contact?topic=product${lang === 'sv' ? '&lang=sv' : ''}`}
                       className="button button-primary"
                     >
                       {plan.cta}
-                    </PaymentButton>
+                    </Link>
                   )}
                   {plan.note && <p className="pricing-note">{plan.note}</p>}
                 </article>
               ))}
             </div>
+            <p className="pricing-note">{t('pricing.purchaseNote')}</p>
+            <PlanLimits />
           </div>
         </section>
 

@@ -46,7 +46,7 @@ palette: forest, midnight, stone, copper, moss, ink, fog, aurora, ember, slate, 
 - **Headquarters:** Nyskogavägen 11, 123 64 Farsta, Sweden
 - **Product:** Pär — a personal AI assistant that runs on your device
 - **Platform:** Mac and Windows betas available. An older Linux build is listed; check its version and requirements. Pär Web is not yet available.
-- **Pricing:** Free tier; Plus $2/mo or $24/yr; Pro $10/user/mo or $120/user/yr; Enterprise custom
+- **Pricing:** Free tier; Plus $1.99/month or $20/year; Pro $9.99/household/month or $100/year; Enterprise custom
 - **Pär enquiries:** par@datomer.eu
 - **General Datomer enquiries:** hello@datomer.eu
 - **Product website:** https://par.datomer.eu

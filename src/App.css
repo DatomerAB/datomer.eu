@@ -843,22 +843,6 @@
   box-shadow: var(--shadow-xl), 0 0 0 1px rgba(193, 79, 68, 0.1);
 }
 
-.popular-badge {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #1f2328 0%, #c14f44 100%);
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(31, 35, 40, 0.25);
-}
-
 .pricing-header {
   margin-bottom: 26px;
 }
@@ -872,11 +856,13 @@
 
 .pricing-price {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 6px;
 }
 
 .pricing-price strong {
+  white-space: nowrap;
   font-size: 2.4rem;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -928,6 +914,46 @@
   font-size: 0.82rem;
   color: var(--text-muted);
   text-align: center;
+}
+
+.plan-limits {
+  max-width: 900px;
+  margin: 48px auto 0;
+}
+
+.plan-limits h3 {
+  text-align: center;
+  color: var(--text);
+}
+
+.plan-limits-scroll {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+}
+
+.plan-limits table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.plan-limits th,
+.plan-limits td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.plan-limits tr > :first-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+.plan-limits tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
 /* Requirements */
