@@ -1,7 +1,7 @@
 import crypto from 'node:crypto'
 import { sendSupportEmail } from './_email.js'
 import { insertSubmission } from './_db.js'
-import { buildPaymentSupportEmail, buildPaymentConfirmationEmail } from './_emailTemplates.js'
+import { buildPaymentSupportEmail } from './_emailTemplates.js'
 
 // Stripe webhook secrets from the dashboard start with whsec_ and are base64-encoded.
 // The HMAC key must be the decoded secret.
@@ -110,28 +110,15 @@ export async function onRequestPost(context) {
     })
   }
 
-  const licenseKey = `PÄR-${String(plan).toUpperCase().replace(/[^A-Z0-9]+/g, '-')}-${Math.random().toString(36).slice(2, 10).toUpperCase()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`
-
-  const licenseRecord = {
-    email: email.trim().toLowerCase(),
-    plan: String(plan).toLowerCase(),
-    stripeSessionId,
-    licenseKey,
-    status: 'active',
-    issuedAt: new Date().toISOString(),
-    locale,
-  }
+  // Only the license portal can sign a key the app accepts, so the buyer gets one by hand.
+  const licenseKey = 'Not issued. Issue one in the license portal and send it to the buyer.'
 
   if (!env.RESEND_API_KEY) {
-    console.error('[stripe-webhook] RESEND_API_KEY is missing; skipping purchase emails')
+    console.error('[stripe-webhook] RESEND_API_KEY is missing; skipping purchase email')
   } else {
     const supportEmail = buildPaymentSupportEmail({ plan, email, licenseKey, stripeSessionId, locale })
     const supportResult = await sendSupportEmail({ env, ...supportEmail })
     console.log('[stripe-webhook] support email result:', JSON.stringify(supportResult))
-
-    const confirmationEmail = buildPaymentConfirmationEmail({ plan, email, licenseKey, locale })
-    const confirmationResult = await sendSupportEmail({ env, to: [email], ...confirmationEmail })
-    console.log('[stripe-webhook] confirmation email result:', JSON.stringify(confirmationResult))
   }
 
   const supportText = `[source: stripe-purchase]\n\nNew purchase\n\nPlan: ${plan}\nEmail: ${email}\nLicense key: ${licenseKey}\nSession: ${stripeSessionId}`
@@ -140,18 +127,18 @@ export async function onRequestPost(context) {
   waitUntil?.(
     insertSubmission(env, {
       source: 'stripe-purchase',
-      createdAt: licenseRecord.issuedAt,
-      email: licenseRecord.email,
+      createdAt: new Date().toISOString(),
+      email: email.trim().toLowerCase(),
       name: null,
       country: null,
       subject: `Purchase: Pär ${plan} — ${email}`,
       message: null,
       body: supportText,
-      metadata: { plan: licenseRecord.plan, licenseKey, stripeSessionId, locale: licenseRecord.locale },
+      metadata: { plan: String(plan).toLowerCase(), stripeSessionId, locale },
     })
   )
 
-  return new Response(JSON.stringify({ received: true, license: licenseRecord }), {
+  return new Response(JSON.stringify({ received: true }), {
     status: 200,
     headers: { 'Content-Type': 'application/json' },
   })
