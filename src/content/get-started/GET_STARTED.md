@@ -14,7 +14,7 @@ You'll be chatting in about **10 minutes** — most of that is just waiting for 
 
 ## What can you do with Pär?
 
-Ask questions, explore ideas and draft replies with local AI. Features depend on your plan, setup and version; conversation history between sessions requires Plus or higher. Here is a guide to the app:
+Ask questions, explore ideas and draft replies with local AI. Features and limits depend on your plan, setup and version. Every plan saves your conversations; Free automatically recalls the last 30 days, and Plus or higher recalls all saved conversations. Here is a guide to the app:
 
 Financial-assessment and confidential contract-review workflows are in development, not dependable features of the current beta. You review the results and decide what happens next.
 
@@ -61,7 +61,7 @@ Financial-assessment and confidential contract-review workflows are in developme
 | You need | Why |
 |---|---|
 | A Mac with Apple Silicon (M1, M2, M3, M4…) | Pär uses your Mac's chip to think |
-| macOS 11 (Big Sur) or newer | Click  → *About This Mac* to check |
+| macOS 12 (Monterey) or newer | Click  → *About This Mac* to check |
 | ~10 GB free disk space | For the app and your AI model |
 | Internet access for setup and online features | Local chat can work offline once the app and a model are installed |
 
@@ -71,8 +71,10 @@ Financial-assessment and confidential contract-review workflows are in developme
 
 | You need | Why |
 |---|---|
-| A 64-bit PC running Windows 10 (21H2) or Windows 11 | Pär uses your PC's processor to think |
-| Microsoft Visual C++ 2015–2022 Redistributable (64-bit) | Needed by the part of Pär that runs your AI model. It's a free download from Microsoft |
+| A 64-bit Intel or AMD PC running Windows 10 version 21H2 or later, or Windows 11 | The Windows app targets x64; Windows on ARM and 32-bit Windows are not supported |
+| A compatible CPU | CPU inference works without a supported GPU |
+| Optional: a compatible NVIDIA GPU with a current driver, or a Vulkan-capable GPU with a current driver | Enables GPU acceleration when available; no CUDA or Vulkan SDK installation is needed |
+| Microsoft Visual C++ 2015–2022 Redistributable (64-bit) | Needed by the part of Pär that runs your AI model. The Pär installer adds it if your PC doesn't have it, and Windows may then ask for an administrator's approval |
 | ~10 GB free disk space | For the app and your AI model |
 | Internet access for setup and online features | Local chat can work offline once the app and a model are installed |
 
@@ -116,36 +118,38 @@ Financial-assessment and confidential contract-review workflows are in developme
 
 ## 2. Meet Pär — 2 minutes
 
-Open **Pär** — from **Launchpad** or your Applications folder on a Mac, or from the **Start menu** on Windows. A short setup walks you through four quick steps:
+Open **Pär** — from **Launchpad** or your Applications folder on a Mac, or from the **Start menu** on Windows. A short setup walks you through six steps:
 
-<p align="center">
-  <img src="/get-started/welcome-screen.webp" alt="Welcome to Pär Setup Screen" width="65%" style="border-radius: 12px; border: 1px solid #333; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
-</p>
+**1 · Welcome to Pär**
+Choose your language: English or Swedish. Click **Continue**
 
-**1 · Welcome**
-Pär uses local AI models and an encrypted local vault. Optional online services have their own permissions and privacy policies. Click **Continue →**
+**2 · Getting Pär ready**
+Pär starts its local engine. The first start can take a few minutes.
 
-**2 · Tell Pär about you**
-Your name, language, country, and — optionally — what you're working toward.
-*This helps Pär tailor answers to you. Your profile is saved locally. Review what you share when using connected services.* Click **Continue →**
+**3 · This computer** ← *the important one, see below*
+Choose and download your AI model.
 
-**3 · Choose your AI model** ← *the important one, see below*
+**4 · About you** *(optional)*
+Your name, what you want to use Pär for, reply style, country and units. This is saved in your profile on your computer. Review what you share when using connected services.
 
-**4 · You're all set**
-Click **Start using Pär →** and you're in.
+**5 · Try your first task** *(optional)*
+Pär lists the action items in a made-up meeting note. Check its answer against the note: AI can miss or invent details.
+
+**6 · What you can do**
+See what your plan includes, then click **Start using Pär**.
 
 ---
 
 ## 3. Download your brain 🧠 — 5–15 minutes
 
-An **AI model** is the part that actually thinks. It's a single big file you download **once** and keep forever.
+An **AI model** is the part that actually thinks. It's a single big file you download **once** and keep.
 
 ### Option A: During first-time setup (Easiest)
-On **Step 3 (Choose your AI model)** of the welcome wizard, Pär pre-selects the best fit for your hardware. Click:
+On the **This computer** step, Pär lists only the models that fit your computer's memory and marks one as **Recommended**. Click:
 
-> ### **`Download recommended model`**
+> ### **`Download model`**
 
-While it downloads, Pär shows you a short interactive tour of what it can do. ☕️
+You can continue setup while it downloads. If the internet drops, the download waits and continues by itself.
 
 ---
 
@@ -160,17 +164,16 @@ You can explore, download, and switch models whenever you want:
   <img src="/get-started/models-screen.webp" alt="Pär Models Catalog Screen" width="100%" style="border-radius: 12px; border: 1px solid #333; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
 </p>
 
-4. Find the model with the blue **`Download`** button (e.g. **Qwen 7B** or **Qwen 14B**) and click it.
+4. Find a model with a **`Download`** button and click it.
 5. Once downloaded, the badge turns green with **✓ Ready**.
 
-**Available model sizes:**
+**Typical model sizes** (the catalog shows the exact size and memory each model needs):
 
-| Model | Size | Best for | Your computer needs |
-|---|---|---|---|
-| **Tiny / Compact** (e.g. Qwen 3B) | ~2.0 GB | Fast, lightweight answers | 4 GB+ RAM |
-| **Standard** ★ (e.g. Qwen 7B) | ~5.1 GB | Best balance — writing & research | 8 GB+ RAM |
-| **Performance** (e.g. Qwen 14B) | ~9.4 GB | Deep reasoning, complex tasks | 16 GB+ RAM |
-| **Coder** (e.g. Qwen Coder 7B) | ~4.4 GB | Coding, SQL, scripts | 8 GB+ RAM |
+| Size | Download | Best for |
+|---|---|---|
+| **Small** | ~1.5–4.5 GB | Fast, lightweight answers |
+| **Medium** | ~4.5–9 GB | Writing and research |
+| **Large** | ~15 GB or more | Harder tasks, on computers with plenty of memory |
 
 > **Download speed depends on your Wi-Fi, not your computer.** On typical broadband expect 3–10 minutes. You can keep using your computer while it downloads.
 >
@@ -200,7 +203,7 @@ Try one of these:
 
 If you received a license key or invitation code (a long line of letters and numbers), unlock the extras:
 
-**Menu ☰ → License → paste your key → Activate**
+**Your profile card (bottom-left) → License → paste your key → Activate**
 
 You'll see *"Activated — welcome to Pär…"* and your new badge appears instantly. No account, no login, no email needed.
 
@@ -219,7 +222,7 @@ Pär’s local AI models run on your computer. Saved conversations and personal 
 When you turn on **Home Hub**, your computer runs Pär for your paired devices at home. Your phone or tablet connects directly to it over your local home Wi-Fi network using a single-use 6-digit PIN or QR code.
 - **Your computer does all the heavy thinking:** The AI models never leave it.
 - **Your phone connects to your computer:** Home Hub uses your local network rather than a central Pär server. Optional web search and connected services can still send information to their providers.
-- **Family privacy:** In Pär Pro, each family member gets their own private conversation history and memory that others cannot see.
+- **Family privacy:** In Pär Pro, each family member gets their own conversation history and memory, kept apart from other members in the app. They are stored in the computer's encrypted vault, so whoever controls that computer could still access them.
 
 ![Pär Home Hub Architecture](/get-started/par-home-hub-mode.svg)
 
@@ -227,7 +230,7 @@ When you turn on **Home Hub**, your computer runs Pär for your paired devices a
 
 ## 5. Pär Home Hub — Connect your phone or tablet 📱
 
-With Pär Plus, you can pair **1 companion device** (like your phone) to your computer. With Pär Pro, your computer becomes a full **Family Home Hub** supporting up to **10 paired devices** and **10 household member profiles** with separate, private conversation histories.
+With Pär Free you can pair **1 companion device** (like your phone) to your computer, and with Pär Plus **2**. With Pär Pro, your computer becomes a full **Family Home Hub** supporting up to **10 paired devices** and **10 household member profiles** with separate conversation histories. A household member's device offers chat and downloading that member's own data.
 
 ### Step 1: Turn on Home Hub on your computer
 1. Open **Profile** (click your profile card at the bottom of the sidebar → **Profile** → select the **Home Hub** tab).
@@ -269,6 +272,36 @@ Pär’s local vault is stored in a hidden folder on your computer:
 
 Pär does not upload this vault to a central Pär server. If you choose web search, connected services or exports, information you share may leave your device. Review the destination, permissions and privacy policy first. Encryption helps protect stored information; keep your device and backups protected too.
 
+### Download your own data
+
+Open **Settings** and choose **Download my data**. You get one zip with your chats, memories, tasks and files, both as readable Markdown and as JSON. Everyone in the household gets only their own data, including from a paired phone. Passwords, keys and sign-in tokens are never included. If your profile is private and locked, the file says which items are missing. The zip is not encrypted, so keep it somewhere safe.
+
+---
+
+## Backups
+
+In **Settings** you can export a backup file and import it again later, on the computer running Pär. Paired phones and tablets cannot do this.
+
+**A backup covers the main user of the computer only.** It includes their chats, memory, tasks, routines, settings, connected accounts and plan usage counts. Restoring keeps the higher count, so it never resets or doubles your usage.
+
+It does **not** include:
+
+- Home Hub household members, their chats and data, or paired devices
+- indexed folders and documents, or folder connections (add the folders again after restoring)
+- attachments, saved reports, workflows and their schedules
+- AI models
+
+The file is **not encrypted** and can contain account passwords and tokens, so keep it somewhere safe. Restoring adds to and updates what you have; it does not delete anything. Search over restored entries improves again after Pär has re-indexed them in the background.
+
+---
+
+## Current limitations
+
+- If an indexed folder is unavailable while it syncs (for example an unplugged drive), its documents leave search until the next successful sync.
+- If you lower the indexed file limit, files beyond it leave search.
+- If the same file is in two indexed folders, a search limited to one of them may not find it.
+- If a live answer fails and Pär retries it, the retried answer may be missing when you reopen the conversation.
+
 ---
 
 ## If something feels stuck
@@ -298,7 +331,7 @@ Still stuck or need a hand? Reach out to **[par@datomer.eu](mailto:par@datomer.e
 | | |
 |---|---|
 | **Install** | Mac: drag to Applications. Windows: run the installer |
-| **Setup** | 4 screens, ~2 minutes |
+| **Setup** | 6 short steps; some are optional |
 | **Model** | One click, one-time download |
 | **Works offline** | Local chat after setup; online services need internet access |
 | **Your data** | Saved locally; you choose what to share through connected services or exports |

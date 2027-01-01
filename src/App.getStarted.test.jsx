@@ -20,7 +20,7 @@ describe('Get Started page', () => {
     expect(html).toContain(lang === 'en' ? 'may be sent to their providers' : 'kan information som behövs för förfrågningarna skickas till deras leverantörer')
     expect(html).toContain(lang === 'en' ? 'not dependable features of the current beta' : 'inte tillförlitliga funktioner i den aktuella betan')
     expect(html).toContain(lang === 'en' ? 'Local chat can work offline' : 'Lokal chatt kan fungera offline')
-    expect(html).toContain(lang === 'en' ? 'conversation history between sessions requires Plus' : 'samtalshistorik mellan sessioner kräver Plus')
+    expect(html).toContain(lang === 'en' ? 'Free automatically recalls the last 30 days' : 'Free återkallar automatiskt de senaste 30 dagarna')
     expect(html).toContain('mailto:par@datomer.eu')
     expect(html).not.toContain('hello@datomer.eu')
     expect(html).not.toMatch(/Nothing leaves|Nothing is uploaded|100% offline|offline forever|Full stop|Ingenting lämnar|Ingenting laddas upp|100 % offline|offline för alltid|Stannar på din dator\. Punkt/)

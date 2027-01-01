@@ -14,7 +14,7 @@ Du chattar igång på ungefär **10 minuter** — det mesta av tiden går åt ti
 
 ## Vad kan du göra med Pär?
 
-Ställ frågor, bolla idéer och skriv utkast med lokal AI. Funktioner beror på abonnemang, inställningar och version; samtalshistorik mellan sessioner kräver Plus eller högre. Här är en guide till appen:
+Ställ frågor, bolla idéer och skriv utkast med lokal AI. Funktioner och gränser beror på abonnemang, inställningar och version. Alla abonnemang sparar dina konversationer; Free återkallar automatiskt de senaste 30 dagarna, och Plus eller högre återkallar alla sparade konversationer. Här är en guide till appen:
 
 Arbetsflöden för ekonomiska bedömningar och konfidentiell avtalsgranskning är under utveckling, inte tillförlitliga funktioner i den aktuella betan. Du granskar resultaten och bestämmer nästa steg.
 
@@ -63,7 +63,7 @@ Arbetsflöden för ekonomiska bedömningar och konfidentiell avtalsgranskning ä
 | Du behöver | Varför |
 |---|---|
 | En Mac med Apple Silicon (M1, M2, M3, M4…) | Pär använder din Macs chip för att tänka |
-| macOS 11 (Big Sur) eller nyare | Klicka på Apple-logotypen  → *Om denna Mac* för att kontrollera |
+| macOS 12 (Monterey) eller nyare | Klicka på Apple-logotypen  → *Om denna Mac* för att kontrollera |
 | ~10 GB ledigt diskutrymme | För appen och din AI-modell |
 | Internet för installation och internetanslutna funktioner | Lokal chatt kan fungera offline när appen och en modell är installerade |
 
@@ -73,8 +73,10 @@ Arbetsflöden för ekonomiska bedömningar och konfidentiell avtalsgranskning ä
 
 | Du behöver | Varför |
 |---|---|
-| En 64-bitars PC med Windows 10 (21H2) eller Windows 11 | Pär använder din dators processor för att tänka |
-| Microsoft Visual C++ 2015–2022 Redistributable (64-bitars) | Behövs av den del av Pär som kör din AI-modell. Den laddas ner gratis från Microsoft |
+| En 64-bitars Intel- eller AMD-dator med Windows 10 version 21H2 eller senare, eller Windows 11 | Windows-appen stöder x64; Windows på ARM och 32-bitars Windows stöds inte |
+| En kompatibel x64-processor | AI-inferens fungerar även utan ett kompatibelt grafikkort |
+| Valfritt: ett kompatibelt NVIDIA-grafikkort med aktuell drivrutin eller ett Vulkan-kompatibelt grafikkort med aktuell drivrutin | Ger GPU-acceleration när den är tillgänglig; CUDA- eller Vulkan-SDK behöver inte installeras |
+| Microsoft Visual C++ 2015–2022 Redistributable (64-bitars) | Behövs av den del av Pär som kör din AI-modell. Pärs installationsprogram lägger till den om datorn saknar den, och då kan Windows be om en administratörs godkännande |
 | ~10 GB ledigt diskutrymme | För appen och din AI-modell |
 | Internet för installation och internetanslutna funktioner | Lokal chatt kan fungera offline när appen och en modell är installerade |
 
@@ -118,37 +120,38 @@ Arbetsflöden för ekonomiska bedömningar och konfidentiell avtalsgranskning ä
 
 ## 2. Möt Pär — 2 minuter
 
-Öppna **Pär** — från **Launchpad** eller din Program-mapp på en Mac, eller från **Start-menyn** i Windows. En kort guide leder dig genom fyra snabba steg:
+Öppna **Pär** — från **Launchpad** eller din Program-mapp på en Mac, eller från **Start-menyn** i Windows. En kort guide leder dig genom sex steg:
 
-<p align="center">
-  <img src="/get-started/welcome-screen.webp" alt="Välkommen till Pär — välkomstskärm" width="65%" style="border-radius: 12px; border: 1px solid #333; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
-</p>
+**1 · Välkommen till Pär**
+Välj språk: engelska eller svenska. Klicka på **Fortsätt**
 
-**1 · Välkommen**
-Pär använder lokala AI-modeller och ett krypterat lokalt valv. Valfria internetanslutna tjänster har egna behörigheter och integritetspolicyer. Klicka på **Fortsätt →**
+**2 · Förbereder Pär**
+Pär startar sin lokala motor. Första starten kan ta några minuter.
 
-**2 · Berätta om dig för Pär**
-Ditt namn, språk, land, mål (med snabbvalsknappar) och kommunikationsstil.
-Du kan även importera dina befintliga `SKILL.md`- eller `CLAUDE.md`-regler med ett klick direkt här.
-*Det här hjälper Pär att anpassa svaren till dig. Din profil sparas lokalt. Granska vad du delar när du använder anslutna tjänster.* Klicka på **Fortsätt →**
+**3 · Den här datorn** ← *det viktigaste steget, se nedan*
+Välj och ladda ned din AI-modell.
 
-**3 · Välj din AI-modell** ← *det viktigaste steget, se nedan*
+**4 · Om dig** *(valfritt)*
+Ditt namn, vad du vill använda Pär till, svarsstil, land och enheter. Det sparas i din profil på din dator. Granska vad du delar när du använder anslutna tjänster.
 
-**4 · Allt är klart**
-Klicka på **Börja använda Pär →** så är du igång.
+**5 · Prova din första uppgift** *(valfritt)*
+Pär listar att-göra-punkterna i en påhittad mötesanteckning. Jämför svaret med anteckningen: AI kan missa eller hitta på detaljer.
+
+**6 · Det här kan du göra**
+Se vad ditt abonnemang innehåller och börja sedan använda Pär.
 
 ---
 
 ## 3. Ladda ner din hjärna 🧠 — 5–15 minuter
 
-En **AI-modell** är den del som faktiskt tänker. Det är en enda stor fil som du laddar ner **en gång** och behåller för alltid.
+En **AI-modell** är den del som faktiskt tänker. Det är en enda stor fil som du laddar ner **en gång** och behåller.
 
 ### Alternativ A: Under första installationen (Enklast)
-På **Steg 3 (Välj din AI-modell)** i välkomstguiden väljer Pär automatiskt det bästa alternativet för din hårdvara. Klicka på:
+I steget **Den här datorn** visar Pär bara modeller som får plats i datorns minne och markerar en som **Rekommenderas**. Klicka på:
 
-> ### **`Ladda ner rekommenderad modell`**
+> ### **`Ladda ned modellen`**
 
-Medan den laddas ner visar Pär en kort interaktiv genomgång av vad appen kan göra. ☕️
+Du kan fortsätta installationen medan den laddas ned. Om internet försvinner väntar nedladdningen och fortsätter av sig själv.
 
 ---
 
@@ -163,17 +166,16 @@ Du kan utforska, ladda ner och byta modeller när du vill:
   <img src="/get-started/models-screen.webp" alt="Pär modellkatalog" width="100%" style="border-radius: 12px; border: 1px solid #333; box-shadow: 0 4px 20px rgba(0,0,0,0.3);" />
 </p>
 
-4. Hitta modellen med den blå **`Ladda ner`**-knappen (t.ex. **Qwen 7B** eller **Qwen 14B**) och klicka på den.
+4. Hitta en modell med en **`Ladda ner`**-knapp och klicka på den.
 5. När nedladdningen är klar ändras märket till grönt med **✓ Redo**.
 
-**Tillgängliga modellstorlekar:**
+**Vanliga modellstorlekar** (katalogen visar exakt storlek och minnesbehov för varje modell):
 
-| Modell | Storlek | Bäst för | Din dator behöver |
-|---|---|---|---|
-| **Kompakt** (t.ex. Qwen 3B) | ~2,0 GB | Snabba, lätta svar | 4 GB+ RAM |
-| **Standard** ★ (t.ex. Qwen 7B) | ~5,1 GB | Bästa balansen — skrivande och efterforskning | 8 GB+ RAM |
-| **Prestanda** (t.ex. Qwen 14B) | ~9,4 GB | Djup resonemangsförmåga, komplexa uppgifter | 16 GB+ RAM |
-| **Kodning** (t.ex. Qwen Coder 7B) | ~4,4 GB | Programmering, SQL, skript | 8 GB+ RAM |
+| Storlek | Nedladdning | Bäst för |
+|---|---|---|
+| **Liten** | ~1,5–4,5 GB | Snabba, lätta svar |
+| **Medel** | ~4,5–9 GB | Skrivande och efterforskning |
+| **Stor** | ~15 GB eller mer | Svårare uppgifter, på datorer med gott om minne |
 
 > **Nedladdningshastigheten beror på ditt Wi-Fi, inte din dator.** Med normalt bredband tar det oftast 3–10 minuter. Du kan fortsätta använda datorn som vanligt under tiden.
 >
@@ -203,7 +205,7 @@ Prova något av detta:
 
 Om du har fått en licensnyckel eller inbjudningskod (en lång rad bokstäver och siffror) kan du låsa upp extra funktioner:
 
-**Meny ☰ → Licens → klistra in din nyckel → Aktivera**
+**Ditt profilkort (längst ner till vänster) → License → klistra in din nyckel → Activate**
 
 Du ser *"Aktiverad — välkommen till Pär…"* och ditt nya märke visas direkt. Inget konto, ingen inloggning, ingen e-postadress behövs.
 
@@ -222,7 +224,7 @@ Pärs lokala AI-modeller körs på din dator. Sparade samtal och personligt samm
 När du aktiverar **Home Hub** kör din dator Pär för dina kopplade enheter hemma. Din mobil eller surfplatta ansluter direkt till den över ditt lokala Wi-Fi med en engångs PIN-kod (6 siffror) eller QR-kod.
 - **Din dator gör alla tunga AI-beräkningar:** AI-modellerna lämnar den aldrig.
 - **Mobilen ansluter till din dator:** Home Hub använder ditt lokala nätverk i stället för en central Pär-server. Valfri webbsökning och anslutna tjänster kan fortfarande skicka information till sina leverantörer.
-- **Integritet för hela familjen:** I Pär Pro får varje hushållsmedlem sin egen isolerade konversationshistorik och personliga minne som andra inte kan se.
+- **Integritet för hela familjen:** I Pär Pro får varje hushållsmedlem sin egen konversationshistorik och sitt eget minne, som hålls åtskilda från andra medlemmar i appen. De lagras i datorns krypterade valv, så den som kontrollerar datorn kan fortfarande komma åt dem.
 
 ![Pär Home Hub](/get-started/par-home-hub-mode.svg)
 
@@ -230,7 +232,7 @@ När du aktiverar **Home Hub** kör din dator Pär för dina kopplade enheter he
 
 ## 5. Pär Home Hub — Anslut din telefon eller surfplatta 📱
 
-Med Pär Plus kan du koppla **1 följeslagarenhet** (t.ex. din telefon) till din dator. Med Pär Pro blir din dator en komplett **Family Home Hub** med stöd för upp till **10 kopplade enheter** och **10 hushållsprofiler** med separata, privata konversationshistoriker.
+Med Pär Free kan du koppla **1 följeslagarenhet** (t.ex. din telefon) till din dator, och med Pär Plus **2**. Med Pär Pro blir din dator en komplett **Family Home Hub** med stöd för upp till **10 kopplade enheter** och **10 hushållsprofiler** med separata konversationshistoriker. En hushållsmedlems enhet erbjuder chatt och nedladdning av medlemmens egna data.
 
 ### Steg 1: Slå på Home Hub på din dator
 1. Öppna **Profil** (klicka på ditt profilkort längst ner i sidofältet → **Profil** → välj fliken **Home Hub**).
@@ -272,6 +274,36 @@ Pärs lokala valv lagras i en dold mapp på din dator:
 
 Pär laddar inte upp valvet till en central Pär-server. Om du väljer webbsökning, anslutna tjänster eller export kan information du delar lämna din enhet. Granska först mottagaren, behörigheterna och integritetspolicyn. Kryptering hjälper till att skydda lagrad information; skydda även din enhet och dina säkerhetskopior.
 
+### Ladda ner dina egna uppgifter
+
+Öppna **Inställningar** och välj **Download my data**. Du får en zip-fil med dina chattar, minnen, uppgifter och filer, både som läsbar Markdown och som JSON. Alla i hushållet får bara sina egna uppgifter, även från en kopplad telefon. Lösenord, nycklar och inloggningstoken följer aldrig med. Om din profil är privat och låst står det i filen vad som saknas. Zip-filen är inte krypterad, så förvara den säkert.
+
+---
+
+## Säkerhetskopior
+
+Under **Inställningar** kan du exportera en säkerhetskopia och importera den igen senare, på datorn där Pär körs. Kopplade telefoner och surfplattor kan inte göra detta.
+
+**En säkerhetskopia omfattar bara datorns huvudanvändare.** Den innehåller huvudanvändarens chattar, minne, uppgifter, rutiner, inställningar, anslutna konton och räknare för abonnemangets gränser. Vid återställning behålls det högsta värdet, så användningen nollställs eller dubblas aldrig.
+
+Den innehåller **inte**:
+
+- Home Hub-hushållsmedlemmar, deras chattar och data, eller kopplade enheter
+- indexerade mappar och dokument, eller mappanslutningar (lägg till mapparna igen efter återställningen)
+- bilagor, sparade rapporter, arbetsflöden och deras scheman
+- AI-modeller
+
+Filen är **inte krypterad** och kan innehålla lösenord och token till konton, så förvara den säkert. En återställning lägger till och uppdaterar det du har; den raderar ingenting. Sökningen i återställda poster blir bättre igen när Pär har indexerat om dem i bakgrunden.
+
+---
+
+## Kända begränsningar
+
+- Om en indexerad mapp inte går att nå när den synkas (till exempel en urkopplad disk) försvinner dess dokument ur sökningen tills nästa lyckade synkning.
+- Om du sänker gränsen för antal indexerade filer försvinner filerna utöver gränsen ur sökningen.
+- Om samma fil finns i två indexerade mappar kan en sökning som är begränsad till en av dem missa den.
+- Om ett direktströmmat svar misslyckas och Pär försöker igen kan det nya svaret saknas när du öppnar konversationen på nytt.
+
 ---
 
 ## Om något känns fast
@@ -301,7 +333,7 @@ Behöver du mer hjälp? Hör av dig till **[par@datomer.eu](mailto:par@datomer.e
 | | |
 |---|---|
 | **Installera** | Mac: dra till Program. Windows: kör installationsprogrammet |
-| **Installation** | 4 skärmar, ~2 minuter |
+| **Installation** | 6 korta steg; vissa är valfria |
 | **Modell** | Ett klick, engångsnedladdning |
 | **Fungerar offline** | Lokal chatt efter installationen; internetanslutna tjänster kräver internet |
 | **Din data** | Sparas lokalt; du väljer vad du delar via anslutna tjänster eller export |
