@@ -37,7 +37,7 @@ describe('stripe-webhook handler', () => {
     vi.clearAllMocks()
   })
 
-  it('sends a support email and a user confirmation email on checkout.session.completed', async () => {
+  it('asks support to issue a key by hand and sends the buyer no key', async () => {
     const rawSecret = 'test_secret'
     const secret = `whsec_${Buffer.from(rawSecret).toString('base64')}`
     const payload = JSON.stringify({
@@ -64,23 +64,15 @@ describe('stripe-webhook handler', () => {
 
     expect(response.status).toBe(200)
     expect(data.received).toBe(true)
-    expect(data.license).toMatchObject({
-      email: 'buyer@example.com',
-      plan: 'plus',
-      status: 'active',
-    })
+    expect(data.license).toBeUndefined()
 
-    expect(sendSupportEmail).toHaveBeenCalledTimes(2)
+    expect(sendSupportEmail).toHaveBeenCalledTimes(1)
 
     const supportCall = sendSupportEmail.mock.calls[0][0]
-    expect(supportCall.subject).toBe('Purchase: Pär plus — buyer@example.com')
+    expect(supportCall.to).toBeUndefined()
     expect(supportCall.replyTo).toBe('buyer@example.com')
-    expect(supportCall.html).toContain('New purchase')
-
-    const confirmationCall = sendSupportEmail.mock.calls[1][0]
-    expect(confirmationCall.to).toEqual(['buyer@example.com'])
-    expect(confirmationCall.subject).toBe('Your Pär plus purchase confirmation')
-    expect(confirmationCall.html).toContain('subscription is now active')
+    expect(supportCall.html).toContain('Issue one in the license portal')
+    expect(supportCall.html).not.toContain('PÄR-PLUS-')
   })
 
   it('does not send emails when RESEND_API_KEY is missing', async () => {
