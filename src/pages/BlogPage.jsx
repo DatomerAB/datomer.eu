@@ -2,8 +2,8 @@ import { useLanguage } from '../i18n/useLanguage.js'
 import { getChangelogPosts } from '../content/changelog/index.js'
 
 export function BlogPage() {
-  const { t } = useLanguage()
-  const posts = getChangelogPosts()
+  const { t, lang } = useLanguage()
+  const posts = getChangelogPosts(lang)
 
   return (
     <>
@@ -23,6 +23,7 @@ export function BlogPage() {
               </header>
               <div
                 className="prose"
+                lang={post.lang}
                 dangerouslySetInnerHTML={{ __html: post.html }}
               />
             </article>
