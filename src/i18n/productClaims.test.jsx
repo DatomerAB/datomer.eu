@@ -70,6 +70,35 @@ describe('release-evidenced beta messaging', () => {
     expect(copy.requirements.note).not.toMatch(/unsigned|osignerade/)
   })
 
+  it.each(['en', 'sv'])('shows %s plan prices and limits without offering checkout', lang => {
+    vi.stubGlobal('localStorage', { getItem: vi.fn(() => null), setItem: vi.fn() })
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })))
+    render(<MemoryRouter initialEntries={[`/?lang=${lang}`]}>
+      <LanguageProvider><App /></LanguageProvider>
+    </MemoryRouter>)
+    const copy = translations[lang].pricing
+    const section = document.getElementById('pricing')
+    fireEvent.click(within(section).getByRole('button', { name: copy.billing.yearly }))
+    const cards = [...section.querySelectorAll('.pricing-card')]
+    expect(cards.map(card => card.querySelector('.pricing-price strong').textContent))
+      .toEqual([copy.free.price, copy.plus.yearlyPrice, copy.pro.yearlyPrice, copy.enterprise.price])
+    for (const [index, plan] of [[1, copy.plus], [2, copy.pro]]) {
+      expect(within(cards[index]).getByText(plan.monthly)).toBeVisible()
+      expect(within(cards[index]).getByRole('link', { name: plan.cta }).getAttribute('href'))
+        .toContain('/contact?topic=product')
+    }
+    const table = within(section).getByRole('table')
+    expect(table.textContent).not.toContain('-1')
+    const members = within(table).getByRole('rowheader', {
+      name: lang === 'en' ? /Household member/ : /hushållsmedlemmar/,
+    }).closest('tr')
+    expect(within(members).getAllByRole('cell').map(cell => cell.textContent)).toEqual(['0', '0', '10'])
+    const recall = within(table).getByRole('rowheader', {
+      name: lang === 'en' ? /recalled automatically/ : /återkallas automatiskt/,
+    }).closest('tr')
+    expect(within(recall).getAllByRole('cell')[2].textContent).toBe(copy.limits.allSaved)
+  })
+
   it.each(['en', 'sv'])('keeps %s workflow development distinct from current beta availability', lang => {
     vi.stubGlobal('localStorage', { getItem: vi.fn(() => null), setItem: vi.fn() })
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })))
